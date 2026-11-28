@@ -382,7 +382,6 @@ export function VolunteersManager({ token }: { token: string }) {
                 <Field
                   label="Titular editorial"
                   value={form.headline}
-                  max={350}
                   onChange={(headline) => setForm({ ...form, headline })}
                   placeholder="Ej.: Conectando educación, cultura y sostenibilidad para transformar realidades"
                 />
@@ -390,7 +389,6 @@ export function VolunteersManager({ token }: { token: string }) {
                 <TextArea
                   label="Bajada o introducción"
                   value={form.introduction}
-                  max={900}
                   rows={4}
                   onChange={(introduction) => setForm({ ...form, introduction })}
                 />
@@ -415,7 +413,7 @@ export function VolunteersManager({ token }: { token: string }) {
                 placeholder="Escribe aquí la historia…"
               />
 
-              <TextArea label="Cita destacada" value={form.quote ?? ""} max={700} rows={3} onChange={(quote) => setForm({ ...form, quote })} />
+              <TextArea label="Cita destacada" value={form.quote ?? ""} rows={3} onChange={(quote) => setForm({ ...form, quote })} />
 
               <div className={styles.threeColumns}>
                 <Field label="LinkedIn" value={form.linkedin_url ?? ""} onChange={(linkedin_url) => setForm({ ...form, linkedin_url })} />
@@ -441,20 +439,17 @@ function Field({
   onChange,
   type = "text",
   placeholder,
-  max,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   type?: string;
   placeholder?: string;
-  max?: number;
 }) {
   return (
     <div className={styles.field}>
       <label>{label}</label>
-      <input type={type} value={value} placeholder={placeholder} maxLength={max} onChange={(event) => onChange(event.target.value)} />
-      {max && <small className={local.counter}>{value.length} / {max}</small>}
+      <input type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
     </div>
   );
 }
@@ -464,19 +459,16 @@ function TextArea({
   value,
   onChange,
   rows = 6,
-  max,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   rows?: number;
-  max?: number;
 }) {
   return (
     <div className={styles.field}>
       <label>{label}</label>
-      <textarea rows={rows} value={value} maxLength={max} onChange={(event) => onChange(event.target.value)} />
-      {max && <small className={local.counter}>{value.length} / {max}</small>}
+      <textarea rows={rows} value={value} onChange={(event) => onChange(event.target.value)} />
     </div>
   );
 }
