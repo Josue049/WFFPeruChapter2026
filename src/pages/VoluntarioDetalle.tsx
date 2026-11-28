@@ -10,6 +10,7 @@ import { sanitizeHtml } from "../utils/sanitizeHtml";
 import styles from "./EditorialPages.module.css";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePageMeta } from "../seo/pageMeta";
+import "../styles/revistaAlep.css";
 
 const edition = (value: number) => String(value).padStart(2, "0");
 

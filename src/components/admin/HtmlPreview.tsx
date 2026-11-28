@@ -1,6 +1,7 @@
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
 import editorialStyles from "../../pages/EditorialPages.module.css";
 import styles from "./AdminForms.module.css";
+import "../../styles/revistaAlep.css";
 
 type PreviewVariant = "article" | "volunteer" | "milestone";
 

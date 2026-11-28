@@ -22,7 +22,41 @@ const ALLOWED_TAGS = new Set([
   "figcaption",
   "span",
   "div",
+  "section",
+  "article",
+  "cite",
 ]);
+
+/** Clases e identificadores del diseño de revista; cualquier otro se elimina. */
+const REVISTA_CLASSES = new Set([
+  "arrow",
+  "back",
+  "cards",
+  "closing",
+  "eyebrow",
+  "icon-actuar",
+  "icon-aprender",
+  "icon-explorar",
+  "icon-impulsar",
+  "info",
+  "intro",
+  "linkedin-pendiente",
+  "meta",
+  "pillar",
+  "pillars",
+  "profile",
+  "profile-head",
+  "recognition",
+  "rev-icon",
+  "rev-presentation",
+  "section",
+  "story",
+  "tagline",
+  "voice",
+  "wff-revista-alep",
+  "wrap",
+]);
+const REVISTA_ID = /^revista-[a-z-]+$/;
 
 const DROP_WITH_CONTENT = new Set([
   "script",
@@ -87,6 +121,15 @@ export function sanitizeHtml(html: string): string {
     for (const attribute of Array.from(element.attributes)) {
       const name = attribute.name.toLowerCase();
       const isEventHandler = name.startsWith("on");
+
+      if (name === "class") {
+        const kept = attribute.value.split(/\s+/).filter((value) => REVISTA_CLASSES.has(value));
+        if (kept.length) element.setAttribute("class", kept.join(" "));
+        else element.removeAttribute("class");
+        continue;
+      }
+
+      if (name === "id" && REVISTA_ID.test(attribute.value)) continue;
 
       if (isEventHandler || !allowedForTag.has(name)) {
         element.removeAttribute(attribute.name);
