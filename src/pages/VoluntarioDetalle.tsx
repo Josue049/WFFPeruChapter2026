@@ -6,11 +6,10 @@ import { ScrollTopButton } from "../components/ScrollTopButton";
 import { apiRequest } from "../services/api";
 import type { VolunteerStory } from "../types";
 import { mediaUrl } from "../utils/mediaUrl";
-import { sanitizeHtml } from "../utils/sanitizeHtml";
 import styles from "./EditorialPages.module.css";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePageMeta } from "../seo/pageMeta";
-import "../styles/revistaAlep.css";
+import { StoryBody } from "../components/volunteers/StoryBody";
 
 const edition = (value: number) => String(value).padStart(2, "0");
 
@@ -108,20 +107,7 @@ export default function VoluntarioDetalle() {
             </header>
 
             <div className={styles.volunteerArticleLayout}>
-              <article className={styles.volunteerStoryBody}>
-                <div
-                  className={styles.richText}
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.content_html) }}
-                />
-
-                {item.quote && (
-                  <blockquote className={styles.articleQuote}>
-                    <span>“</span>
-                    <p>{item.quote}</p>
-                    <span className={styles.quoteClose} aria-hidden="true">”</span>
-                  </blockquote>
-                )}
-              </article>
+              <StoryBody html={item.content_html} quote={item.quote} />
 
               <aside className={styles.volunteerArticleAside}>
                 <section className={styles.storyCard}>

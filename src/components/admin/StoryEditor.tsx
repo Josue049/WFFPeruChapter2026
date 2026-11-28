@@ -15,6 +15,7 @@ export function StoryEditor({
   onRegisterImage,
   variant = "article",
   placeholder,
+  quote,
 }: {
   label: string;
   value: string;
@@ -22,6 +23,7 @@ export function StoryEditor({
   onRegisterImage: (file: File) => PendingEditorImage;
   variant?: "article" | "volunteer";
   placeholder?: string;
+  quote?: string;
 }) {
   const [mode, setMode] = useState<EditorMode>("write");
 
@@ -49,7 +51,7 @@ export function StoryEditor({
           placeholder="<p>Escribe o pega aquí el HTML…</p>"
         />
       )}
-      {mode === "preview" && <HtmlPreview value={value} variant={variant} />}
+      {mode === "preview" && <HtmlPreview value={value} variant={variant} quote={quote} />}
     </div>
   );
 }

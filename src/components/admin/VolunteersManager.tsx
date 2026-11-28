@@ -410,6 +410,7 @@ export function VolunteersManager({ token }: { token: string }) {
                 onChange={(content_html) => setForm((current) => ({ ...current, content_html }))}
                 onRegisterImage={storyImages.register}
                 variant="volunteer"
+                quote={form.quote ?? ""}
                 placeholder="Escribe aquí la historia…"
               />
 

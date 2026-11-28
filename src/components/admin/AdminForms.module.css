@@ -702,6 +702,11 @@
   padding: 28px 32px;
 }
 
+/* Mismo fondo que la página pública, para que se distinga la hoja de la historia. */
+.volunteerPublicPreview {
+  background: #f6f6f6;
+}
+
 /* No redefinir tipografía aquí: Volunteer/Hito usan EditorialPages.module.css real. */
 .volunteerPublicPreview :global(p):first-child,
 .milestonePublicPreview :global(p):first-child {

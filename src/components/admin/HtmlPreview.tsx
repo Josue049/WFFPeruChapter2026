@@ -1,7 +1,8 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { sanitizeHtml } from "../../utils/sanitizeHtml";
+import { StoryBody } from "../volunteers/StoryBody";
 import editorialStyles from "../../pages/EditorialPages.module.css";
 import styles from "./AdminForms.module.css";
-import "../../styles/revistaAlep.css";
 
 type PreviewVariant = "article" | "volunteer" | "milestone";
 
@@ -27,30 +28,53 @@ function previewHtml(value: string, variant: PreviewVariant) {
   return sanitizeHtml(normalized);
 }
 
+/** Ancho de la columna de la historia en la página pública, en pantalla de escritorio. */
+const STORY_WIDTH = 846;
+
+/** La historia se dibuja al ancho de la página y se reduce hasta caber en el panel. */
+function VolunteerPreview({ html, quote }: { html: string; quote?: string }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+
+  useLayoutEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const fit = () => {
+      const style = getComputedStyle(element);
+      const available = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      setZoom(Math.min(1, available / STORY_WIDTH));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={frame} className={styles.volunteerPublicPreview}>
+      <div className={editorialStyles.volunteerArticlePage} style={{ width: STORY_WIDTH, margin: "0 auto", zoom }}>
+        <StoryBody html={html} quote={quote} />
+      </div>
+    </div>
+  );
+}
+
 export function HtmlPreview({
   value,
   compact = false,
   variant = "article",
+  quote,
 }: {
   value: string;
   compact?: boolean;
   variant?: PreviewVariant;
+  /** Cita destacada (solo voluntarios). */
+  quote?: string;
 }) {
   const html = previewHtml(value, variant);
 
   const content = () => {
-    if (variant === "volunteer") {
-      return (
-        <div className={styles.volunteerPublicPreview}>
-          <article className={editorialStyles.volunteerStoryBody}>
-            <div
-              className={editorialStyles.richText}
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          </article>
-        </div>
-      );
-    }
+    if (variant === "volunteer") return <VolunteerPreview html={value} quote={quote} />;
 
     if (variant === "milestone") {
       return (
