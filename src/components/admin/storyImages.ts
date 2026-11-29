@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { API_BASE_URL } from "../../config/api";
 import { apiRequest } from "../../services/api";
+import { fixHeadings } from "../../utils/fixHeadings";
 import { optimizeEditorialImageFile } from "../../utils/imageOptimizer";
 import type { PendingEditorImage } from "../editor/RichTextEditor";
 
@@ -9,7 +10,13 @@ const STORED = 'src="/uploads/';
 const shown = () => `src="${API_BASE_URL}/uploads/`;
 
 /** El editor necesita la dirección completa para mostrar las imágenes ya subidas. */
-export const toEditorHtml = (html: string) => html.split(STORED).join(shown());
+export function toEditorHtml(html: string) {
+  const body = new DOMParser().parseFromString(html, "text/html").body;
+  const before = body.innerHTML;
+  fixHeadings(body);
+  const fixed = body.innerHTML === before ? html : body.innerHTML;
+  return fixed.split(STORED).join(shown());
+}
 /** En la base se guarda la ruta relativa /uploads/... */
 export const toStoredHtml = (html: string) => html.split(shown()).join(STORED);
 

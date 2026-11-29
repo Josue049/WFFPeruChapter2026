@@ -1,3 +1,4 @@
+import { fixHeadings } from "./fixHeadings";
 import { mediaUrl } from "./mediaUrl";
 
 const ALLOWED_TAGS = new Set([
@@ -147,6 +148,8 @@ export function sanitizeHtml(html: string): string {
       element.setAttribute("loading", "lazy");
     }
   }
+
+  fixHeadings(root);
 
   return root.innerHTML;
 }
