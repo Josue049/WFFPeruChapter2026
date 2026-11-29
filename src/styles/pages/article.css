@@ -205,8 +205,10 @@
   padding: 34px 56px 50px;
   background: transparent;
   color: #303030;
-  font-size: 16px;
-  line-height: 1.82;
+  /* Misma letra de párrafo que la revista ALEP. */
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
@@ -256,17 +258,17 @@
 
 .article-page .ArticuloParrafos h1,
 .article-page .ArticuloParrafos h2 {
-  margin: 2.35rem 0 1rem;
+  margin: 3rem 0 1rem;
   font-size: clamp(1.45rem, 2.3vw, 1.85rem);
 }
 
 .article-page .ArticuloParrafos h3 {
-  margin: 1.8rem 0 0.8rem;
+  margin: 2.8rem 0 0.8rem;
   font-size: 1.18rem;
 }
 
 .article-page .ArticuloParrafos h4 {
-  margin: 1.6rem 0 0.7rem;
+  margin: 2.6rem 0 0.7rem;
   font-size: 1rem;
 }
 
@@ -291,11 +293,13 @@
 }
 
 .article-page .ArticuloParrafos blockquote {
-  margin: 1.8rem 0;
+  margin: 2.8rem 0 1.8rem;
   padding: 14px 20px;
   border-left: 4px solid #f39a35;
   background: #fff8f1;
   color: #57504a;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
 }
 
 .article-page .ArticuloParrafos a {
@@ -332,7 +336,7 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  margin: 28px 0;
+  margin: 28px 0 46px;
   border-radius: 12px;
   object-fit: contain;
 }
@@ -341,7 +345,7 @@
   display: block;
   width: 100%;
   max-width: 100%;
-  margin: 32px 0;
+  margin: 32px 0 46px;
   padding: 0;
   box-sizing: border-box;
 }
@@ -354,6 +358,11 @@
   margin: 0;
   border-radius: 12px;
   object-fit: contain;
+}
+
+/* Un título justo debajo de otro no necesita separación extra. */
+.article-page .ArticuloParrafos :is(h1, h2, h3) + :is(h3, h4, blockquote) {
+  margin-top: 0.8rem;
 }
 
 .article-page .ArticuloParrafos figcaption {
@@ -694,8 +703,6 @@ body {
 
   .article-page .ArticuloParrafos {
     padding: 28px 22px 34px;
-    font-size: 15.5px;
-    line-height: 1.78;
   }
 
   .recommended-list {

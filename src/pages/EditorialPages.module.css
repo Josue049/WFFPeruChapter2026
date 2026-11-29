@@ -2011,10 +2011,10 @@
   .volunteerArticlePage .articleQuote > span { left: 22px; top: 6px; font-size: 4rem; }
 }
 
-/* ===== Historia de voluntario: tipografía de revista y letra capital =====
+/* ===== Historia de voluntario: párrafos como la revista ALEP y letra capital =====
    La clase repetida da prioridad sobre los estilos anteriores y vale también para la vista previa del panel. */
 .volunteerStoryBody .richText.richText {
-  font: 400 17.5px/1.75 "Source Serif 4", Georgia, "Times New Roman", serif;
+  font: 400 15px/1.65 Arial, Helvetica, sans-serif;
   color: #222;
 }
 .volunteerStoryBody .richText.richText h2,
@@ -2056,3 +2056,14 @@
   padding: 0;
   border-left: 0;
 }
+
+/* Aire después de cada foto y antes de cada sección. */
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) img {
+  display: block;
+  margin: 28px auto 46px;
+}
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) figure { margin: 32px 0 46px; }
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) figure img { margin-top: 0; margin-bottom: 0; }
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) :is(h2, h3, h4, blockquote) { margin-top: 2.8rem; }
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) > :is(h2, h3, h4, blockquote):first-child,
+.volunteerStoryBody .richText.richText:not(:has(:global(.wff-revista-alep))) :is(h2, h3) + :is(h3, h4, blockquote) { margin-top: .8rem; }

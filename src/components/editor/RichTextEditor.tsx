@@ -828,7 +828,9 @@ export function RichTextEditor({
         <div
           ref={editorRef}
           className={
-            styles.editor
+            basic
+              ? styles.editor
+              : `${styles.editor} ${styles.story}`
           }
           contentEditable
           suppressContentEditableWarning

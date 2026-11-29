@@ -82,6 +82,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Historias y artículos: la misma letra de párrafo con la que se publican. */
+.editor.story {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .editor:empty::before {
   content: attr(data-placeholder);
   color: #aaa29b;
@@ -101,12 +108,12 @@
 }
 
 .editor h2 {
-  margin: 1.8rem 0 0.8rem;
+  margin: 2.8rem 0 0.8rem;
   font-size: 1.65rem;
 }
 
 .editor h3 {
-  margin: 1.5rem 0 0.7rem;
+  margin: 2.6rem 0 0.7rem;
   font-size: 1.2rem;
 }
 
@@ -121,11 +128,13 @@
 }
 
 .editor blockquote {
-  margin: 1.4rem 0;
+  margin: 2.6rem 0 1.4rem;
   padding: 12px 18px;
   border-left: 4px solid #f39a35;
   background: #fff8f1;
   color: #57504a;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
 }
 
 .editor a {
@@ -152,7 +161,7 @@
 
 .editor figure {
   width: 100%;
-  margin: 24px 0;
+  margin: 24px 0 44px;
 }
 
 .editor img {
@@ -160,8 +169,21 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  margin: 24px 0;
+  margin: 24px 0 44px;
   border-radius: 12px;
+}
+
+.editor figure img {
+  margin: 0;
+}
+
+/* Un título al inicio o justo debajo de otro no necesita separación extra. */
+.editor > :is(h2, h3, blockquote):first-child {
+  margin-top: 0;
+}
+
+.editor :is(h2, h3) + :is(h3, blockquote) {
+  margin-top: 0.8rem;
 }
 
 .editor figcaption {
