@@ -2015,7 +2015,7 @@
    La clase repetida da prioridad sobre los estilos anteriores y vale también para la vista previa del panel. */
 .volunteerStoryBody .richText.richText {
   font: 400 15px/1.65 Arial, Helvetica, sans-serif;
-  color: #222;
+  color: #1c1c1c;
 }
 .volunteerStoryBody .richText.richText h2,
 .volunteerStoryBody .richText.richText h3 {
@@ -2023,11 +2023,11 @@
   font-weight: 700;
   text-align: left;
 }
-/* Texto justificado, con guiones para que no queden huecos grandes. */
+/* Texto alineado a la izquierda, como en la revista ALEP. */
 .volunteerStoryBody .richText.richText,
 .volunteerStoryBody .richText.richText :where(p, div, li, blockquote) {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
 }
 .volunteerStoryBody .richText.richText > p:first-child::first-letter,
 .volunteerStoryBody .richText.richText > div:first-child > p:first-of-type::first-letter {
