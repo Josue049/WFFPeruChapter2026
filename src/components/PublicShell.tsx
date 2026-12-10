@@ -4,6 +4,7 @@ import { NavBarFixed } from "./Header/NavBarFixed";
 import { ScrollToTop } from "./ScrollToTop";
 import styles from "./PublicShell.module.css";
 import { RouteMeta } from "../seo/pageMeta";
+import { WrappedPromo } from "./WrappedPromo";
 
 export function PublicShell() {
   const [showFixedNavigation, setShowFixedNavigation] = useState(false);
@@ -31,6 +32,7 @@ export function PublicShell() {
         <NavBarFixed />
       </div>
       <Layout />
+      <WrappedPromo />
     </>
   );
 }
