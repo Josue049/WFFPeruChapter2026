@@ -99,21 +99,34 @@ html.theme-navidad .nav-join-slot::after {
   html.theme-navidad .nav-join-slot { width: fit-content; }
 }
 
-/* Celulares y tabletas (sin barra superior): focos superpuestos al menú y sin pinos. */
+/* Celulares y tabletas (sin barra superior): las mismas ramas, guirnalda, pinos y gorro,
+   en tamaño reducido y sin tapar ni bloquear la navegación (todo con pointer-events: none). */
 @media (max-width: 991.98px) {
+  html.theme-navidad .app-layout .nav-bar nav.navbar {
+    /* Espacio para que la guirnalda no se encime sobre el logo. */
+    padding-top: 30px !important;
+  }
+
   html.theme-navidad .app-layout .nav-bar::before {
     content: "";
-    /* Superpuestas al menú: no ocupan espacio ni bloquean los toques. */
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     z-index: 10;
-    height: 48px;
-    /* Una sola guirnalda centrada; en tabletas no pasa de 520 px de ancho. */
-    background: url("/img/navidad/focos.webp") no-repeat center top / min(100%, 520px) auto;
+    height: 44px;
+    background:
+      url("/img/navidad/rama-izquierda.webp") no-repeat left -4px top -2px / clamp(46px, 13vw, 76px) auto,
+      url("/img/navidad/rama-derecha.webp") no-repeat right -4px top -2px / clamp(46px, 13vw, 76px) auto,
+      url("/img/navidad/focos.webp") repeat-x center top / auto 24px;
     pointer-events: none;
     animation: navidad-brillo 2.8s ease-in-out infinite;
+  }
+
+  /* El botón de menú queda por encima de la rama: siempre se ve y se toca. */
+  html.theme-navidad .app-layout .nav-bar .navbar-toggler {
+    position: relative;
+    z-index: 11;
   }
 
   html.theme-navidad .app-layout .nav-bar nav.navbar,
@@ -122,11 +135,22 @@ html.theme-navidad .nav-join-slot::after {
   }
 
   html.theme-navidad .nav-2 {
-    background: linear-gradient(90deg, #ff7a72 0%, #ffb400 100%);
+    height: 38px;
+    background:
+      url("/img/navidad/pinos.webp") no-repeat right 2px bottom 2px / auto 20px,
+      linear-gradient(90deg, #ff7a72 0%, #ffb400 100%);
   }
 
   html.theme-navidad .nav-2 ul {
-    padding-right: 50px;
+    padding-right: 48px;
+  }
+
+  /* Gorro en «Únete al Capítulo»: algo más pequeño dentro del menú móvil. */
+  html.theme-navidad .nav-join-slot::after {
+    width: 40px;
+    height: 36px;
+    right: 6px;
+    margin-top: -34px;
   }
 }
 

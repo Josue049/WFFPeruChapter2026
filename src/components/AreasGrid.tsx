@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export default function AreasSection() {
@@ -63,12 +64,9 @@ export default function AreasSection() {
             <div key={area.href} className="col-lg-4 col-md-6 mb-4">
               <div className={`areas position-relative overflow-hidden mb-2 ${area.special ? "areas-special" : ""}`}>
                 <img className="img-fluid" src={area.image} alt={area.title} />
-                <a
-                  className="area-a text-white text-decoration-none"
-                  href={area.href}
-                >
+                <Link className="area-a text-white text-decoration-none" to={`/${area.href.replace(/^\//, "")}`}>
                   <h5 className="text-white">{area.title}</h5>
-                </a>
+                </Link>
               </div>
             </div>
           ))}

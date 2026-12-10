@@ -5,9 +5,12 @@ import { ScrollToTop } from "./ScrollToTop";
 import styles from "./PublicShell.module.css";
 import { RouteMeta } from "../seo/pageMeta";
 import { WrappedPromo } from "./WrappedPromo";
+import { Snowfall } from "./Snowfall";
+import { useSiteSections } from "../hooks/useSiteSections";
 
 export function PublicShell() {
   const [showFixedNavigation, setShowFixedNavigation] = useState(false);
+  const { christmas } = useSiteSections();
 
   useEffect(() => {
     const container = document.getElementById("main-scroll");
@@ -32,6 +35,7 @@ export function PublicShell() {
         <NavBarFixed />
       </div>
       <Layout />
+      {christmas && <Snowfall />}
       <WrappedPromo />
     </>
   );

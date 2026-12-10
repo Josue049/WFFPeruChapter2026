@@ -10,6 +10,7 @@ export function NavBarFixed() {
   const [areasOpen, setAreasOpen] = useState(false);
   const location = useLocation();
   const areasMenuRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
 
   const areasRoutes = [
     "/educacionycultura",
@@ -66,15 +67,31 @@ export function NavBarFixed() {
   useEffect(() => clearHoverTimer, []);
 
   useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (!areasMenuRef.current) return;
-      if (!areasMenuRef.current.contains(event.target as Node)) {
+    // Un toque o clic fuera del menú lo cierra (en móvil, el menú entero; en escritorio, el desplegable).
+    const handleOutside = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (navRef.current && !navRef.current.contains(target)) {
+        setOpen(false);
+        setAreasOpen(false);
+        return;
+      }
+      if (areasMenuRef.current && !areasMenuRef.current.contains(target)) {
+        setAreasOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
         setAreasOpen(false);
       }
     };
 
-    document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   return (
@@ -83,7 +100,7 @@ export function NavBarFixed() {
         className="container-lg-fixed position-relative p-0 "
         style={{ zIndex: 9 }}
       >
-        <nav className="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+        <nav ref={navRef} className="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
           <NavLink to="/" className="desktop" onClick={closeMenu}>
             <img
               className="logoWFF"

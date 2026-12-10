@@ -1,0 +1,148 @@
+/* =========================================================
+   RESPONSIVE Y TÁCTIL
+   Correcciones de interfaz para celular/tableta.
+   ========================================================= */
+
+/* Tarjetas de «Áreas del Capítulo»: la letra es siempre blanca, en cualquier estado. */
+.areas .area-a,
+.areas .area-a:hover,
+.areas .area-a:focus,
+.areas .area-a:active,
+.areas .area-a:visited,
+.areas .area-a h5 {
+  color: #fff !important;
+}
+
+.areas .area-a {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.areas .area-a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -12px;
+}
+
+/* Menús desplegables (Áreas, idiomas): al pulsar un ítem, la letra pasa a blanco al instante.
+   Antes se desvanecía desde gris oscuro (transition: color .35s de los enlaces) y parecía negra. */
+.dropdown-item {
+  transition: none;
+}
+
+.dropdown-item:active,
+.dropdown-item.active:active {
+  color: #fff;
+  background-color: #ff9a2b;
+}
+
+.language-dropdown-menu .dropdown-item:active {
+  color: #fff;
+  background-color: #ff9a2b;
+}
+
+/* En pantallas táctiles no existe el «hover»: evita que el color de pasar el mouse quede pegado tras un toque. */
+@media (hover: none) {
+  .navbar .navbar-nav .nav-link:hover:not(.active),
+  .nav-item.dropdown:hover > .nav-link:not(.active) {
+    color: #212121;
+  }
+
+  .nav-2 li:hover {
+    text-decoration: none;
+  }
+}
+
+/* Toques sin retardo ni resaltado gris en los controles del menú. */
+.navbar-toggler,
+.nav-link,
+.dropdown-item,
+.nav-2 a,
+.language-switcher-button,
+.btn-unirse {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 991.98px) {
+  /* La barra del navegador móvil cambia la altura útil: 100vh dejaba el pie de página cortado. */
+  .app-layout {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .app-layout,
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  /* Menú desplegado: si es más alto que la pantalla, se desplaza dentro de sí mismo. */
+  .navbar-collapse {
+    max-height: calc(100vh - 88px);
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .navbar-toggler {
+    min-width: 48px;
+    min-height: 44px;
+  }
+
+  .navbar-light .navbar-nav .nav-link,
+  .areas-dropdown-menu .dropdown-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Selector de secciones (Voces · Muro · Hitos · Voluntarios): cabe en pantalla y se toca fácil. */
+  .nav-2 {
+    height: 38px;
+  }
+
+  .nav-2 ul {
+    height: 100%;
+    gap: 7px;
+    padding: 0 12px;
+    min-width: 100%;
+    justify-content: center;
+    justify-content: safe center;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-2 li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  .nav-2 li::before {
+    content: "•";
+    margin-right: 5px;
+    color: #fff;
+  }
+
+  .nav-2 li a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 2px;
+    font-size: 11px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* Imágenes y bloques anchos no deben generar scroll horizontal. */
+  .content {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-2 ul {
+    justify-content: flex-start;
+  }
+}
