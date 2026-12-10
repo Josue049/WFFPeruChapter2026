@@ -2,10 +2,10 @@ import { useLanguage } from "../i18n/LanguageContext";
 import styles from "./PlanTrabajoButton.module.css";
 
 const COPY = {
-  es: { title: "Plan de trabajo", desc: "Conoce las actividades y metas del área para este año.", view: "Ver plan de trabajo", download: "Descargar PDF" },
-  en: { title: "Work plan", desc: "Learn about this area's activities and goals for the year.", view: "View work plan", download: "Download PDF" },
-  it: { title: "Piano di lavoro", desc: "Scopri le attività e gli obiettivi dell'area per quest'anno.", view: "Vedi il piano di lavoro", download: "Scarica il PDF" },
-  pt: { title: "Plano de trabalho", desc: "Conheça as atividades e metas da área para este ano.", view: "Ver plano de trabalho", download: "Baixar PDF" },
+  es: { title: "Plan de trabajo 2026", desc: "Conoce las actividades y metas del área para este año.", view: "Ver plan de trabajo 2026", download: "Descargar PDF" },
+  en: { title: "Work plan 2026", desc: "Learn about this area's activities and goals for the year.", view: "View work plan 2026", download: "Download PDF" },
+  it: { title: "Piano di lavoro 2026", desc: "Scopri le attività e gli obiettivi dell'area per quest'anno.", view: "Vedi il piano di lavoro 2026", download: "Scarica il PDF" },
+  pt: { title: "Plano de trabalho 2026", desc: "Conheça as atividades e metas da área para este ano.", view: "Ver plano de trabalho 2026", download: "Baixar PDF" },
 } as const;
 
 type PlanTrabajoButtonProps = {
