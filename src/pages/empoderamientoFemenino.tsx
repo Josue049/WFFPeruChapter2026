@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Header } from "../components/Header";
 import { ScrollTopButton } from "../components/ScrollTopButton";
+import { PlanTrabajoButton } from "../components/PlanTrabajoButton";
 import { PlanAccionSection } from "../components/PlanAccionSection";
 import NuestroCompromiso from "../components/NuestroCompromiso";
 import VisibilidadHitos from "../components/VisibilidadHitos";
@@ -135,6 +136,7 @@ export const EmpoderamientoFemenino: FC = () => {
       <NuestroCompromiso />
       <PlanAccionSection title={copy.planTitle} blocks={copy.blocks} />
       <VisibilidadHitos />
+      <PlanTrabajoButton file="06_Plan_de_trabajo_Empoderamiento_Femenino.pdf" />
       <ScrollTopButton />
     </>
   );

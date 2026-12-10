@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Header } from "../components/Header";
 import { ScrollTopButton } from "../components/ScrollTopButton";
+import { PlanTrabajoButton } from "../components/PlanTrabajoButton";
 import { Cultura } from "../components/Cultura";
 import { Educacion } from "../components/Educacion";
 import { Proyectos } from "../components/Proyectos";
@@ -21,6 +22,7 @@ export const Inicio: FC = () => {
       <Cultura />
       <Educacion />
       <Proyectos />
+      <PlanTrabajoButton file="02_Plan_de_trabajo_Educacion_y_Cultura.pdf" />
       <ScrollTopButton />
     </>
   );

@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Header } from "../components/Header";
 import { ScrollTopButton } from "../components/ScrollTopButton";
+import { PlanTrabajoButton } from "../components/PlanTrabajoButton";
 import RelacionamientoGestion from "../components/RelacionamientoGestion";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -19,6 +20,7 @@ export const Inicio: FC = () => {
       />
 
       <RelacionamientoGestion />
+      <PlanTrabajoButton file="03_Plan_de_trabajo_Relacionamiento_y_Gestion_de_Recursos.pdf" />
       <ScrollTopButton />
     </>
   );

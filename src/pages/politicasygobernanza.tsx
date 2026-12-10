@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Header } from "../components/Header";
 import { ScrollTopButton } from "../components/ScrollTopButton";
+import { PlanTrabajoButton } from "../components/PlanTrabajoButton";
 import { QueHacemos } from "../components/QueHacemos";
 import { PlanAccionSection } from "../components/PlanAccionSection";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -59,6 +60,7 @@ export const Inicio: FC = () => {
       <Header variant="static" label={t("area.strategic")} title={t("nav.policies").toUpperCase()} subtitle="Lizet Mejía y Kristel Leiva" backgroundImage="/img/FondoFAO4.webp" backgroundAlign="top" />
       <QueHacemos titulo={copy.title} linkText={copy.info} descripcion={copy.description} imgSrc="/img/mujeres.webp" bloques={copy.tags.map((texto, index) => ({ texto, color: colors[index] }))} />
       <PlanAccionSection title="" blocks={copy.blocks} />
+      <PlanTrabajoButton file="01_Plan_de_trabajo_Politicas_y_Gobernanzas.pdf" />
       <ScrollTopButton />
     </>
   );

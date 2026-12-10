@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { Header } from "../components/Header";
 import { ScrollTopButton } from "../components/ScrollTopButton";
+import { PlanTrabajoButton } from "../components/PlanTrabajoButton";
 import { TemasCienciaInnovacion } from "../components/TemasCienciaInnovacion";
 import { ProyectoSection } from "../components/ProyectosSection";
 import { ClubProyectosSection } from "../components/ClubProyectoSection";
@@ -33,6 +34,7 @@ export const Inicio: FC = () => {
       <TemasCienciaInnovacion temas={temas} />
       <ProyectoSection imageSrc="/img/agricultura.webp" />
       <ClubProyectosSection imageSrc="/img/conferencia.webp" />
+      <PlanTrabajoButton file="05_Plan_de_trabajo_Ciencia_e_Innovacion.pdf" />
       <ScrollTopButton />
     </>
   );
