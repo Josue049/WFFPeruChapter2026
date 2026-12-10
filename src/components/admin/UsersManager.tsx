@@ -1,3 +1,4 @@
+import { confirmAction } from "../../utils/confirmAction";
 import {
   useCallback,
   useEffect,
@@ -38,6 +39,7 @@ interface UserForm {
   manage_users: boolean;
   manage_muro: boolean;
   manage_certificates: boolean;
+  manage_academy: boolean;
 }
 
 
@@ -57,6 +59,7 @@ const emptyUser =
     manage_users: false,
     manage_muro: true,
     manage_certificates: false,
+    manage_academy: false,
   });
 
 
@@ -198,6 +201,7 @@ export function UsersManager({
 
       manage_certificates:
         Boolean(item.manage_certificates),
+      manage_academy: Boolean(item.manage_academy),
     });
 
     setMessage("");
@@ -241,6 +245,7 @@ export function UsersManager({
 
         manage_muro: true,
         manage_certificates: true,
+        manage_academy: true,
       });
 
       return;
@@ -270,6 +275,7 @@ export function UsersManager({
 
         manage_muro: true,
         manage_certificates: false,
+        manage_academy: false,
       });
 
       return;
@@ -316,6 +322,7 @@ export function UsersManager({
 
               manage_certificates:
                 form.manage_certificates,
+              manage_academy: form.manage_academy,
 
               ...(form.password
                 ? {
@@ -420,10 +427,10 @@ export function UsersManager({
 
 
       const confirmed =
-        window.confirm(
+        await confirmAction(
           `¿Eliminar definitivamente el acceso de "${name}"?\n\n` +
           "Esta persona dejará de poder iniciar sesión. " +
-          "Esta acción no se puede deshacer."
+          "Esta acción no se puede deshacer.", "Eliminar acceso"
         );
 
 
@@ -1094,6 +1101,14 @@ export function UsersManager({
               checked={form.manage_muro}
               onChange={(manage_muro) =>
                 setForm({ ...form, role: "custom", manage_muro })
+              }
+            />
+
+            <Check
+              label="Administrar WFF Academy"
+              checked={form.manage_academy}
+              onChange={(manage_academy) =>
+                setForm({ ...form, role: "custom", manage_academy })
               }
             />
 

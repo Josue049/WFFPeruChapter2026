@@ -12,6 +12,8 @@ const entityLabels: Record<string, string> = {
   volunteer_highlight: "Portada voluntarios",
   admin_user: "Usuarios",
   certificate: "Certificados",
+  academy_course: "Academy: cursos",
+  academy_student: "Academy: estudiantes",
 };
 
 type DiffSide = "before" | "after";

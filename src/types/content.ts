@@ -68,12 +68,13 @@ export interface AdminUser {
   manage_users: boolean;
   manage_muro?: boolean;
   manage_certificates?: boolean;
+  manage_academy?: boolean;
   created_at: string;
   updated_at: string;
   last_login_at: string | null;
 }
 
-export type AdminSection = "articles" | "muro" | "milestones" | "volunteers" | "banners" | "sections" | "users" | "audit" | "certificates";
+export type AdminSection = "articles" | "muro" | "milestones" | "volunteers" | "banners" | "sections" | "users" | "audit" | "certificates" | "academy";
 
 export interface HeroSlide {
   id: number;

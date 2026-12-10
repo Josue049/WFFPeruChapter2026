@@ -15,7 +15,13 @@ import type { AdminSection, AdminUser } from "../types";
 import styles from "./AdminDashboard.module.css";
 
 const CertificatesManager = lazy(() => import("../components/admin/certificates/CertificatesManager"));
-const CERTIFICATES_PATH = "/admin/certificados";
+const AcademyManager = lazy(() => import("../components/admin/academy/AcademyManager"));
+
+/** Secciones con ruta propia. */
+const SECTION_PATHS: Partial<Record<AdminSection, string>> = {
+  certificates: "/admin/certificados",
+  academy: "/admin/academy",
+};
 
 const sectionInfo: Record<AdminSection, { label: string; title: string; description: string }> = {
   articles: { label: "Voces", title: "Artículos y voces", description: "Publica y actualiza las columnas del capítulo." },
@@ -26,6 +32,7 @@ const sectionInfo: Record<AdminSection, { label: string; title: string; descript
   sections: { label: "Secciones", title: "Secciones del sitio", description: "Activa o desactiva cada espacio público: Voces, Muro, Hitos y Voluntarios." },
   users: { label: "Accesos", title: "Usuarios y permisos", description: "Crea cuentas individuales y limita sus funciones." },
   certificates: { label: "Certificados", title: "Certificados", description: "Emite, administra y verifica los certificados del capítulo." },
+  academy: { label: "Academy", title: "WFF Academy", description: "Registra cursos, clases, videos, materiales y el certificado de cada curso." },
   audit: { label: "Actividad", title: "Registro de actividad", description: "Revisa quién cambió qué y cuándo dentro del centro de contenidos." },
 };
 
@@ -69,6 +76,7 @@ export default function Admin() {
     user.manage_muro && "muro",
     user.manage_milestones && "milestones",
     user.manage_volunteers && "volunteers",
+    user.manage_academy && "academy",
     user.manage_certificates && "certificates",
     canManageMedia && "banners",
     user.manage_users && "sections",
@@ -76,10 +84,10 @@ export default function Admin() {
     user.manage_users && "audit",
   ].filter(Boolean) as AdminSection[] : [], [user, canManageMedia]);
 
-  // Certificados tiene ruta propia; la URL manda sobre la sección elegida.
-  const requested: AdminSection = pathname.replace(/\/+$/, "") === CERTIFICATES_PATH
-    ? "certificates"
-    : section === "certificates" ? "articles" : section;
+  // Las secciones con ruta propia mandan según la URL; las demás, según la elección.
+  const path = pathname.replace(/\/+$/, "");
+  const routed = (Object.keys(SECTION_PATHS) as AdminSection[]).find((key) => SECTION_PATHS[key] === path);
+  const requested: AdminSection = routed ?? (SECTION_PATHS[section] ? "articles" : section);
   const activeSection: AdminSection = sections.includes(requested)
     ? requested
     : (sections[0] ?? "articles");
@@ -91,8 +99,8 @@ export default function Admin() {
   const choose = (next: AdminSection) => {
     setSection(next);
     setMenuOpen(false);
-    const path = next === "certificates" ? CERTIFICATES_PATH : "/admin";
-    if (pathname !== path) navigate(path);
+    const target = SECTION_PATHS[next] ?? "/admin";
+    if (pathname !== target) navigate(target);
   };
 
   return (
@@ -125,6 +133,11 @@ export default function Admin() {
             {activeSection === "certificates" && (
               <Suspense fallback={<p role="status">Cargando…</p>}>
                 <CertificatesManager token={token} />
+              </Suspense>
+            )}
+            {activeSection === "academy" && (
+              <Suspense fallback={<p role="status">Cargando…</p>}>
+                <AcademyManager token={token} />
               </Suspense>
             )}
             {activeSection === "sections" && <SectionsManager token={token} />}

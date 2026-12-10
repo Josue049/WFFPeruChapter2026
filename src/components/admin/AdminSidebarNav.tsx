@@ -11,7 +11,7 @@ interface Group {
 
 const GROUPS: Group[] = [
   { id: "content", label: "Contenido", items: ["articles", "muro", "milestones", "volunteers"] },
-  { id: "certificates", label: "Certificación", items: ["certificates"] },
+  { id: "certificates", label: "Formación", items: ["academy", "certificates"] },
   { id: "site", label: "Sitio web", items: ["banners", "sections"] },
   { id: "admin", label: "Administración", items: ["users", "audit"] },
 ];
@@ -50,6 +50,12 @@ const ICONS: Record<AdminSection, ReactNode> = {
     <Icon>
       <circle cx="12" cy="8" r="3.4" />
       <path d="M5 20a7 7 0 0 1 14 0" />
+    </Icon>
+  ),
+  academy: (
+    <Icon>
+      <path d="m2 9 10-5 10 5-10 5z" />
+      <path d="M6 11.5V16c3 2.6 9 2.6 12 0v-4.5M22 9v6" />
     </Icon>
   ),
   certificates: (

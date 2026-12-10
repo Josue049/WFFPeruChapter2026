@@ -92,6 +92,15 @@ function App() {
           }
         />
 
+        <Route
+          path="/admin/academy"
+          element={
+            <ProtectedRoute>
+              <Admin />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="/loginadmin" element={<LoginAdmin />} />
 
         <Route path="/Admin" element={<Navigate to="/admin" replace />} />
