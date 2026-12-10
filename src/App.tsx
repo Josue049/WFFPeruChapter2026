@@ -3,25 +3,27 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { PublicShell } from "./components/PublicShell";
-import Admin from "./pages/Admin";
-import Articulo from "./pages/Articulo";
-import Cienciaeinnovacion from "./pages/cienciaeinnovacion";
-import Comunicaciones from "./pages/comunicaciones";
-import Educacionycultura from "./pages/educacionycultura";
-import EmpoderamientoFemenino from "./pages/empoderamientoFemenino";
 import Inicio from "./pages/inicio";
-import Hitos from "./pages/Hitos";
-import HitoDetalle from "./pages/HitoDetalle";
-import VoluntariosDestacados from "./pages/VoluntariosDestacados";
-import VoluntarioDetalle from "./pages/VoluntarioDetalle";
-import LoginAdmin from "./pages/LoginAdmin";
-import Nosotros from "./pages/nosotros";
 import NotFound from "./pages/NotFound";
-import Politicasygobernanza from "./pages/politicasygobernanza";
-import Relacionamiento from "./pages/relacionamiento";
-import Voces from "./pages/Voces";
 import { SectionGate } from "./components/SectionGate";
-import EnviarArticulo from "./pages/EnviarArticulo";
+
+// Las páginas se cargan bajo demanda: la portada llega rápido y el panel de administración no pesa en el sitio público.
+const Admin = lazy(() => import("./pages/Admin"));
+const Articulo = lazy(() => import("./pages/Articulo"));
+const Cienciaeinnovacion = lazy(() => import("./pages/cienciaeinnovacion"));
+const Comunicaciones = lazy(() => import("./pages/comunicaciones"));
+const Educacionycultura = lazy(() => import("./pages/educacionycultura"));
+const EmpoderamientoFemenino = lazy(() => import("./pages/empoderamientoFemenino"));
+const Hitos = lazy(() => import("./pages/Hitos"));
+const HitoDetalle = lazy(() => import("./pages/HitoDetalle"));
+const VoluntariosDestacados = lazy(() => import("./pages/VoluntariosDestacados"));
+const VoluntarioDetalle = lazy(() => import("./pages/VoluntarioDetalle"));
+const LoginAdmin = lazy(() => import("./pages/LoginAdmin"));
+const Nosotros = lazy(() => import("./pages/nosotros"));
+const Politicasygobernanza = lazy(() => import("./pages/politicasygobernanza"));
+const Relacionamiento = lazy(() => import("./pages/relacionamiento"));
+const Voces = lazy(() => import("./pages/Voces"));
+const EnviarArticulo = lazy(() => import("./pages/EnviarArticulo"));
 
 // Muro se carga bajo demanda para no aumentar el peso del sitio principal.
 const Muro = lazy(() => import("./pages/Muro"));
