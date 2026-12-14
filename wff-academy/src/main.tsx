@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { Failure, Loading } from './components/Status';
@@ -83,5 +84,5 @@ function Root() {
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><AuthProvider><Root /></AuthProvider></React.StrictMode>,
+  <React.StrictMode><AuthProvider><Root /></AuthProvider><Analytics /></React.StrictMode>,
 );
