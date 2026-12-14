@@ -4,7 +4,6 @@ import { SITE_URL } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { initials } from '../lib/format';
 import { routes, type Route } from '../lib/router';
-import { SubNav } from './SubNav';
 
 /** Barra de la Academy: la del sitio WFF Perú, con franja multicolor y marca propias. */
 export function Navbar({ route }: { route: Route }) {
@@ -31,8 +30,6 @@ export function Navbar({ route }: { route: Route }) {
     { href: routes.certificados, label: 'Certificados', active: route.name === 'certificados' },
   ];
 
-  const isCatalog = route.name === 'catalogo';
-
   const signOut = () => {
     logout();
     setMenu(false);
@@ -40,13 +37,13 @@ export function Navbar({ route }: { route: Route }) {
   };
 
   return (
-    <header className={`nav ${compact ? 'nav--compact' : ''}${isCatalog ? ' nav--catalog' : ''}`}>
+    <header className="nav">
       <div className="nav-main">
         <div className="nav-inner">
           <a href={routes.catalogo} className="nav-brand" aria-label="WFF Academy, inicio">
             <img src="/img/logo-academy.webp" alt="WFF Academy" width={626} height={192} />
           </a>
-          {isCatalog && <a href={SITE_URL} className="nav-chapter"><strong>WFF Perú</strong><span>Chapter</span></a>}
+          <a href={SITE_URL} className="nav-chapter"><strong>WFF Perú</strong><span>Chapter</span></a>
 
           <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Navegación principal">
             {links.map((link) => (
@@ -85,7 +82,6 @@ export function Navbar({ route }: { route: Route }) {
           </div>
         </div>
       </div>
-      <SubNav route={route} />
       <div className="nav-stripe" aria-hidden="true" />
     </header>
   );
