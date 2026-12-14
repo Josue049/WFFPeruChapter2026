@@ -7,11 +7,11 @@
   --green: #136c51;
   --lime: #6cac1b;
   --blue: #5792ca;
-  --ink: #212121;
+  --ink: #173229;
   --muted: #5f6368;
-  --line: #e9e4dc;
+  --line: #e5dace;
   --surface: #ffffff;
-  --gradient: linear-gradient(90deg, #ff8686, #fbb800);
+  --gradient: linear-gradient(95deg, #b9450d, #c95613);
   --shadow: 0 10px 30px rgba(54, 43, 28, 0.08);
   --radius: 18px;
 }
@@ -21,7 +21,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 150px; }
 body {
   margin: 0;
   min-width: 320px;
-  background: #f7f7f7 url('/img/matrizfondo.webp') repeat;
+  background: #f7f7f7 url('/img/matrizfondo.webp') repeat scroll;
   color: var(--ink);
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: 15px;
@@ -48,7 +48,7 @@ svg { flex-shrink: 0; }
   transition: transform .2s, background-color .2s, box-shadow .2s;
 }
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
-.btn-gradient { background: var(--gradient); color: #fff; text-shadow: 0 1px 2px rgba(120, 55, 0, .35); box-shadow: 0 5px 14px rgba(255, 134, 80, .28); }
+.btn-gradient { background: var(--gradient); color: #fff; box-shadow: 0 2px 4px #78450d24; }
 .btn-ghost { border-color: #f0b78d; background: #fff; color: #c4461f; }
 .btn-ghost:hover:not(:disabled) { background: #fff5ec; }
 .btn-lg { padding: 12px 26px; font-size: 15px; }

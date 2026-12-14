@@ -48,7 +48,7 @@ export function Acceso({ mode, back }: { mode: 'ingresar' | 'registro'; back: st
           <li><TrendingUp /> Guarda tu avance y continúa cuando quieras</li>
           <li><Award /> Recibe y conserva tus certificados</li>
         </ul>
-        <img src="/images/community-students.png" alt="" />
+        <img src="/images/academy-community.png" alt="" />
       </section>
 
       <section className="panel auth-form">
@@ -66,10 +66,10 @@ export function Acceso({ mode, back }: { mode: 'ingresar' | 'registro'; back: st
           </label>
           <label>Contraseña
             <span className="password">
-              <input type={visible ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : 1} maxLength={72} />
+              <input type={visible ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : 1} maxLength={72} aria-describedby={register ? 'password-hint' : undefined} />
               <button type="button" aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </span>
-            {register && <small>Mínimo 8 caracteres.</small>}
+            {register && <small id="password-hint">Mínimo 8 caracteres.</small>}
           </label>
           {register && (
             <label>Repite la contraseña

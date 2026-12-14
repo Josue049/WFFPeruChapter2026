@@ -218,8 +218,8 @@ function Room({ course, initial }: { course: Classroom; initial: Progress }) {
           <button type="button" className="outline-close" aria-label="Cerrar temario" onClick={() => setSidebar(false)}><X size={20} /></button>
         </div>
         <div className="outline-progress">
-          <div><span>Tu progreso</span><strong>{progress.percent}%</strong></div>
-          <div className="bar" role="progressbar" aria-valuenow={progress.percent} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress.percent}%` }} /></div>
+          <div><span>{progress.completed_lesson_ids.length} de {lessons.length} clases</span><strong>{progress.percent}%</strong></div>
+          <div className="bar" role="progressbar" aria-label="Progreso del curso" aria-valuenow={progress.percent} aria-valuemin={0} aria-valuemax={100}><span style={{ width: `${progress.percent}%` }} /></div>
           {progress.completed_at && <button type="button" className="link-button" onClick={() => setShowDone(true)}><Award size={15} /> Curso completado</button>}
         </div>
         <label className="outline-search"><Search size={16} /><input type="search" aria-label="Buscar clases" placeholder="Buscar una clase..." value={search} onChange={(event) => setSearch(event.target.value)} /></label>

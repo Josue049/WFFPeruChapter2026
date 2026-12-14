@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
-  Apple, ArrowRight, Award, Globe2, GraduationCap, Leaf, MapPin, Megaphone,
+  Apple, ArrowRight, Award, CirclePlay, Globe2, GraduationCap, Laptop, Leaf, Megaphone,
   Search, Settings2, Sprout, Users, Utensils, X,
 } from 'lucide-react';
 import { CourseCard } from '../components/CourseCard';
@@ -21,10 +21,18 @@ const topicTiles = [
 ];
 
 const paths = [
-  { title: 'Ruta: Liderazgo e impacto juvenil', description: 'Desarrolla tus habilidades de liderazgo y gestión para impulsar iniciativas con impacto.', category: 'Liderazgo juvenil', icon: <Leaf />, className: 'path-green' },
-  { title: 'Ruta: Sistemas alimentarios sostenibles', description: 'Conoce los retos, soluciones y herramientas para sistemas alimentarios más justos y resilientes.', category: 'Sistemas alimentarios', icon: <Utensils />, className: 'path-amber' },
-  { title: 'Ruta: Comunicación para el cambio', description: 'Aprende a comunicar ideas que movilicen, inspiren y generen cambio social.', category: 'Comunicación', icon: <Megaphone />, className: 'path-coral' },
+  { title: 'Liderazgo e impacto juvenil', description: 'Desarrolla tus habilidades de liderazgo y gestión para impulsar iniciativas con impacto.', category: 'Liderazgo juvenil', icon: <Leaf />, className: 'path-green' },
+  { title: 'Sistemas alimentarios sostenibles', description: 'Conoce los retos, soluciones y herramientas para sistemas alimentarios más justos y resilientes.', category: 'Sistemas alimentarios', icon: <Utensils />, className: 'path-amber' },
+  { title: 'Comunicación para el cambio', description: 'Aprende a comunicar ideas que movilicen, inspiren y generen cambio social.', category: 'Comunicación', icon: <Megaphone />, className: 'path-coral' },
 ];
+
+function scrollToCatalogSection(target: HTMLElement | null) {
+  if (!target) return;
+  const nav = document.querySelector('.nav');
+  const navHeight = nav?.getBoundingClientRect().height ?? 0;
+  const gap = window.matchMedia('(max-width: 760px)').matches ? 24 : 40;
+  window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - navHeight - gap });
+}
 
 const steps = [
   { title: 'Crea tu cuenta', text: 'Regístrate gratis con tus nombres y apellidos: así aparecerán en tu certificado.' },
@@ -36,13 +44,11 @@ export function Catalogo({ category, search = '', section }: { category?: string
   const { data: courses, error, retry } = useLoad('courses', () => api.get<CourseCardData[]>('/academy/courses'));
   const [text, setText] = useState(search);
   const coursesRef = useRef<HTMLElement>(null);
-  const loaded = !!courses;
 
   useEffect(() => setText(search), [search]);
   useEffect(() => {
-    if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Al llegar los cursos cambia la altura de la página y hay que reubicarse.
-  }, [section, category, search, loaded]);
+    if (section) scrollToCatalogSection(document.getElementById(section));
+  }, [section, category, search]);
 
   const filtered = useMemo(() => {
     const query = normalize(search.trim());
@@ -54,8 +60,9 @@ export function Catalogo({ category, search = '', section }: { category?: string
   const filtering = !!(category || search);
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    navigate(routes.cursos({ buscar: text.trim() }));
-    coursesRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const next = routes.cursos({ area: category, buscar: text.trim() });
+    if (window.location.hash === next) scrollToCatalogSection(coursesRef.current);
+    else navigate(next);
   };
 
   return (
@@ -63,28 +70,18 @@ export function Catalogo({ category, search = '', section }: { category?: string
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-layout">
           <div className="hero-copy">
-            <span className="pill"><GraduationCap size={18} /> WFF Academy · Cursos gratuitos</span>
-            <h1 id="hero-title">Aprende, lidera y <span>transforma</span> los sistemas alimentarios</h1>
-            <p>Programas de aprendizaje gratuitos del WFF Perú para jóvenes que quieren generar un impacto positivo en la alimentación, las personas y el planeta.</p>
-            <form className="hero-search" onSubmit={submit} role="search">
-              <Search size={19} aria-hidden="true" />
-              <input type="search" aria-label="Buscar cursos" value={text} onChange={(event) => setText(event.target.value)} placeholder="Buscar cursos o temas..." />
-              <button type="submit" className="btn btn-gradient">Buscar</button>
-            </form>
+            <h1 id="hero-title">Transforma los sistemas agroalimentarios <span>desde tu comunidad</span></h1>
+            <p>Cursos gratuitos de WFF Perú para jóvenes que quieren mejorar cómo producimos, distribuimos y consumimos alimentos.</p>
+            <div className="hero-actions">
+              <a className="btn btn-gradient btn-lg" href={routes.cursos()} onClick={() => { if (window.location.hash === routes.cursos()) scrollToCatalogSection(coursesRef.current); }}>Explorar cursos <ArrowRight size={18} /></a>
+              <a className="btn btn-ghost btn-lg" href={routes.comoFunciona}>Cómo funciona</a>
+            </div>
             <span className="hero-note"><Award size={17} /> Certificado verificable al completar cada curso que lo incluye</span>
           </div>
-          <img className="hero-art" src="/images/hero-students-clean.png" alt="Jóvenes en un puesto de mercado con alimentos frescos" />
-        </div>
-      </section>
-
-      <section className="container topics" id="areas">
-        <h2 className="section-title">Explora por área temática</h2>
-        <div className="topic-grid">
-          {topicTiles.map((topic) => (
-            <a key={topic.label} className={`topic ${topic.className} ${category === topic.label ? 'is-active' : ''}`} href={routes.cursos({ area: category === topic.label ? undefined : topic.label })}>
-              {topic.icon}<span>{topic.text}</span>
-            </a>
-          ))}
+          <figure className="hero-frame">
+            <img className="hero-photo" src="/images/academy-field-hero.webp" alt="Dos jóvenes conversan mientras cosechan en un huerto" fetchPriority="high" width={1200} height={900} />
+            <figcaption>Jóvenes por sistemas agroalimentarios más justos y sostenibles</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -92,15 +89,22 @@ export function Catalogo({ category, search = '', section }: { category?: string
         <div className="section-heading">
           <div>
             <h2 className="section-title">{category ? `Cursos de ${category.toLowerCase()}` : search ? 'Resultados de tu búsqueda' : 'Cursos disponibles'}</h2>
-            <p>{filtering && courses ? `${plural(filtered.length, 'curso encontrado', 'cursos encontrados')}.` : 'Elige un curso y comienza hoy tu aprendizaje.'}</p>
+            <p aria-live="polite">{filtering && courses ? `${plural(filtered.length, 'curso encontrado', 'cursos encontrados')}.` : courses?.length ? plural(courses.length, 'curso gratuito', 'cursos gratuitos') : null}</p>
           </div>
           {filtering && <a className="btn btn-ghost" href={routes.cursos()}>Quitar filtros <X size={15} /></a>}
         </div>
+        {!!courses?.length && (
+          <form className="catalog-search" onSubmit={submit} role="search">
+            <Search size={19} aria-hidden="true" />
+            <input type="search" aria-label="Buscar cursos" value={text} onChange={(event) => setText(event.target.value)} placeholder="Buscar por curso o tema" />
+            <button type="submit" className="btn btn-gradient">Buscar</button>
+          </form>
+        )}
         {error ? <Failure message={error.message} onRetry={retry} /> : !courses ? <Loading label="Cargando cursos…" /> : filtered.length ? (
           <div className="course-grid">{filtered.map((course) => <CourseCard key={course.id} course={course} />)}</div>
         ) : (
           <div className="empty">
-            <Search size={34} />
+            {filtering ? <Search size={34} aria-hidden="true" /> : <img className="empty-art" src="/images/academy-catalog.png" alt="" loading="lazy" />}
             <h3>{filtering ? 'No encontramos cursos con esos filtros' : 'Pronto publicaremos nuevos cursos'}</h3>
             <p>{filtering ? 'Intenta buscar otro tema o revisa todos los cursos disponibles.' : 'Estamos preparando los contenidos. Vuelve en unos días.'}</p>
             {filtering && <a className="btn btn-gradient" href={routes.cursos()}>Ver todos los cursos <ArrowRight size={17} /></a>}
@@ -108,11 +112,24 @@ export function Catalogo({ category, search = '', section }: { category?: string
         )}
       </section>
 
-      <section className="container paths" aria-labelledby="paths-title">
+      {!!courses?.length && (
+        <section className="container topics" id="areas">
+          <h2 className="section-title">Explora por área temática</h2>
+          <div className="topic-grid">
+            {topicTiles.map((topic) => (
+              <a key={topic.label} className={`topic ${topic.className} ${category === topic.label ? 'is-active' : ''}`} href={routes.cursos({ area: category === topic.label ? undefined : topic.label })}>
+                {topic.icon}<span>{topic.text}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+      )}
+
+      {!!courses?.length && <section className="container paths" aria-labelledby="paths-title">
         <div className="paths-intro">
-          <h2 id="paths-title" className="section-title">Rutas de aprendizaje para empezar</h2>
-          <p>Sigue un camino según tus intereses y fortalece tus habilidades de manera progresiva.</p>
-          <MapPin size={30} aria-hidden="true" />
+          <h2 id="paths-title" className="section-title">Colecciones por tema</h2>
+          <p>Encuentra cursos que se relacionan con tus intereses.</p>
         </div>
         {paths.map((path) => (
           <a className={`path ${path.className}`} key={path.title} href={routes.cursos({ area: path.category })}>
@@ -122,14 +139,17 @@ export function Catalogo({ category, search = '', section }: { category?: string
             <span className="path-arrow"><ArrowRight size={19} /></span>
           </a>
         ))}
-      </section>
+      </section>}
 
       <section className="container steps" id="como-funciona" aria-labelledby="steps-title">
         <h2 id="steps-title" className="section-title">Cómo funciona</h2>
         <ol>
           {steps.map((step, index) => (
             <li key={step.title}>
-              <span className="step-number" aria-hidden="true">{index + 1}</span>
+              <div className="step-header" aria-hidden="true">
+                <span className="step-number">{index + 1}</span>
+                {index === 0 ? <Laptop /> : index === 1 ? <CirclePlay /> : <Award />}
+              </div>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>

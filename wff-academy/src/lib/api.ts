@@ -1,6 +1,6 @@
 const clean = (value: string | undefined, fallback: string) => (value?.trim() || fallback).replace(/\/$/, '');
 
-export const API_URL = clean(import.meta.env.VITE_API_URL, 'https://api.wffperuchapter.page');
+export const API_URL = clean(import.meta.env.VITE_API_URL, import.meta.env.DEV ? '/api-local' : 'https://api.wffperuchapter.page');
 export const SITE_URL = clean(import.meta.env.VITE_SITE_URL, 'https://www.wffperuchapter.page');
 
 export const mediaUrl = (value: string) => (value.startsWith('/uploads/') ? `${API_URL}${value}` : value);

@@ -31,6 +31,8 @@ export function Navbar({ route }: { route: Route }) {
     { href: routes.certificados, label: 'Certificados', active: route.name === 'certificados' },
   ];
 
+  const isCatalog = route.name === 'catalogo';
+
   const signOut = () => {
     logout();
     setMenu(false);
@@ -38,13 +40,13 @@ export function Navbar({ route }: { route: Route }) {
   };
 
   return (
-    <header className={`nav ${compact ? 'nav--compact' : ''}`}>
-      <div className="nav-stripe" aria-hidden="true"><span /><span /><span /><span /><span /></div>
+    <header className={`nav ${compact ? 'nav--compact' : ''}${isCatalog ? ' nav--catalog' : ''}`}>
       <div className="nav-main">
         <div className="nav-inner">
           <a href={routes.catalogo} className="nav-brand" aria-label="WFF Academy, inicio">
             <img src="/img/logo-academy.webp" alt="WFF Academy" width={626} height={192} />
           </a>
+          {isCatalog && <a href={SITE_URL} className="nav-chapter"><strong>WFF Perú</strong><span>Chapter</span></a>}
 
           <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Navegación principal">
             {links.map((link) => (
@@ -84,6 +86,7 @@ export function Navbar({ route }: { route: Route }) {
         </div>
       </div>
       <SubNav route={route} />
+      <div className="nav-stripe" aria-hidden="true" />
     </header>
   );
 }

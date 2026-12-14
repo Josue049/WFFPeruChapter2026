@@ -46,7 +46,7 @@ export function Curso({ slug }: { slug: string }) {
 
   const progress = mine.data?.find((item) => item.course.id === course.id)?.progress;
   const target = student ? routes.aula(course.slug) : routes.ingresar(routes.aula(course.slug));
-  const action = progress?.completed_at ? 'Repasar el curso' : progress ? `Continuar (${progress.percent}%)` : 'Comenzar gratis';
+  const action = progress?.completed_at ? 'Repasar el curso' : progress ? `Continuar (${progress.percent}%)` : 'Inscribirme gratis';
   const related = (all.data ?? [])
     .filter((item) => item.id !== course.id)
     .sort((a, b) => Number(b.categories.some((c) => course.categories.includes(c))) - Number(a.categories.some((c) => course.categories.includes(c))))
@@ -66,7 +66,7 @@ export function Curso({ slug }: { slug: string }) {
               <a className="btn btn-gradient btn-lg" href={target}>{action} <ArrowRight size={18} /></a>
               {progress?.certificate && <a className="btn btn-ghost btn-lg" href={routes.certificados}><Award size={18} /> Ver mi certificado</a>}
             </div>
-            {!student && <small>Crea tu cuenta o ingresa para guardar tu avance.</small>}
+            {!student && <small>Ingresa o crea una cuenta para guardar tu avance.</small>}
           </div>
           <div className="course-hero-art"><Thumbnail src={course.thumbnail} title={course.title} /></div>
         </div>

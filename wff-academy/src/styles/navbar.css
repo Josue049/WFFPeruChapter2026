@@ -1,11 +1,12 @@
-.nav { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 6px 22px rgba(40, 30, 20, .09); }
-.nav-stripe { display: grid; grid-template-columns: repeat(5, 1fr); height: 5px; }
-.nav-stripe span:nth-child(1) { background: var(--rose); }
-.nav-stripe span:nth-child(2) { background: var(--amber); }
-.nav-stripe span:nth-child(3) { background: var(--lime); }
-.nav-stripe span:nth-child(4) { background: var(--green); }
-.nav-stripe span:nth-child(5) { background: var(--blue); }
-.nav-main { position: relative; }
+.nav { position: sticky; top: 0; z-index: 50; background: transparent; }
+.nav-stripe {
+  height: 10px;
+  margin-top: -1px;
+  background:
+    url('/images/academy-nav-stripe.png') center 49.5% / 103% 3000% no-repeat,
+    linear-gradient(90deg, #2f6444 2%, #b7a22f 7%, #739044 16%, #e9ae1a 23% 39%, #cf4763 42% 58%, #e7a91a 62% 75%, #397848 82% 95%, #d75e27 98%) top / 100% 5px no-repeat;
+}
+.nav-main { position: relative; background: #fcf7ee; }
 .nav-inner { width: min(1240px, calc(100% - 36px)); margin-inline: auto; height: 74px; display: flex; align-items: center; gap: 22px; }
 
 .nav-brand { display: flex; align-items: center; flex: none; }
@@ -13,7 +14,7 @@
 
 .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex: 1; }
 .nav-links a { position: relative; padding: 25px 13px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: color .2s; }
-.nav-links a:hover, .nav-links a.active { color: var(--orange); }
+.nav-links a:hover, .nav-links a.active { color: #b14712; }
 .nav-links a.active::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 12px; height: 3px; border-radius: 3px; background: var(--gradient); }
 .nav-site-mobile { display: none; }
 
@@ -73,4 +74,13 @@
 }
 @media (max-width: 380px) {
   .nav-brand img, .nav--compact .nav-brand img { height: 29px; }
+}
+
+.nav-chapter { display: grid; flex: none; border-left: 1px solid #a4a099; padding-left: 16px; font-size: 12px; line-height: 1.2; }
+.nav--catalog .nav-inner { height: 68px; max-width: 1140px; }
+.nav--catalog .nav-brand img { height: 45px; }
+@media (max-width: 1040px) { .nav-chapter { display: none; } }
+@media (max-width: 640px) {
+  .nav--catalog .nav-inner { height: 58px; }
+  .nav--catalog .nav-brand img { height: 34px; }
 }

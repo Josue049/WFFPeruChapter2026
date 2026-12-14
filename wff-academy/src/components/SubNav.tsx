@@ -45,6 +45,8 @@ export function SubNav({ route }: { route: Route }) {
   const last = studentId ? readLast(studentId) : null;
   const resume = pending.find((item) => item.course.slug === last) ?? pending[0];
 
+  if (route.name === 'catalogo' && !resume) return null;
+
   // El enlace no cambia la dirección si ya se está en la sección: se desplaza igual.
   const showSteps = () => document.getElementById('como-funciona')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 

@@ -39,8 +39,9 @@ export function Footer() {
       <div className="wff-footer__inner">
         <div className="wff-footer__main">
           <div className="wff-footer__brand">
-            <a href={`${SITE_URL}/`} className="wff-footer__logo" aria-label="WFF Perú Chapter">
-              <img src="/img/WFFPeru.webp" alt="WFF Perú Chapter" />
+            <a href="#/" className="wff-footer__logo" aria-label="WFF Academy, inicio">
+              <img className="wff-footer__logo-mark" src="/img/logo-academy.webp" alt="" width="626" height="192" />
+              <img className="wff-footer__logo-type" src="/img/logo-academy.webp" alt="" width="626" height="192" />
             </a>
             <p>
               Capítulo Nacional de Juventud del World Food Forum en Perú. Impulsamos la participación juvenil para
@@ -69,6 +70,7 @@ export function Footer() {
 
         <div className="wff-footer__bottom">
           <p>© {new Date().getFullYear()} WFF Perú Chapter. Todos los derechos reservados.</p>
+          <a className="wff-footer__verify" href={`${SITE_URL}/certificados/validar`}>Validar certificado</a>
           <ul className="wff-footer__social" aria-label="Síguenos">
             {SOCIAL.map((s) => (
               <li key={s.href}>
