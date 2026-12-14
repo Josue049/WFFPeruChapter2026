@@ -19,6 +19,7 @@ import './styles/curso.css';
 import './styles/aula.css';
 import './styles/cuenta.css';
 import './styles/footer.css';
+import './styles/interior.css';
 
 const TITLES: Record<Route['name'], string> = {
   catalogo: 'Cursos gratuitos con certificado',

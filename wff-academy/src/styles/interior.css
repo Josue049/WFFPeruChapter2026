@@ -1,0 +1,213 @@
+/* Vistas internas: el mismo papel, verde de campo y naranja de la portada. */
+.app-main { position: relative; }
+
+.status {
+  width: min(100% - 40px, 900px);
+  margin: clamp(28px, 5vw, 58px) auto;
+  min-height: 360px;
+  border: 1px solid #eadfce;
+  border-top: 5px solid var(--orange);
+  border-radius: 24px;
+  background: rgba(255, 253, 248, .96);
+  box-shadow: 0 16px 42px rgba(48, 43, 29, .09);
+}
+.status h2 { font-size: clamp(22px, 3vw, 29px); letter-spacing: -.5px; }
+.status p { font-size: 15px; }
+.status > svg:not(.spin) { color: var(--coral); stroke-width: 1.8; }
+
+/* Detalle de curso */
+.course-hero {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  background: linear-gradient(180deg, rgba(255, 250, 241, .9), rgba(255, 250, 241, .65));
+}
+.course-hero::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 60px;
+  background: url('/images/academy-green-mountain.png') center 46% / 103% 400% no-repeat;
+  pointer-events: none;
+}
+.course-hero-layout { position: relative; z-index: 1; padding-top: clamp(30px, 4vw, 50px); padding-bottom: 52px; }
+.course-hero h1 { max-width: 680px; font-size: clamp(30px, 4vw, 48px); line-height: 1.12; color: #12382d; }
+.course-hero p { max-width: 640px; font-size: 16px; }
+.course-hero small { color: #4e6359; }
+.back-link { color: #176345; }
+.course-hero .pill { background: #ffe5a1; border-color: transparent; color: #17392d; }
+.course-hero-art {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  padding: 11px;
+  border: 0;
+  border-radius: 0;
+  background: #fffdf5;
+  box-shadow: none;
+  filter: drop-shadow(0 9px 10px rgba(41, 39, 27, .17));
+  clip-path: polygon(1% 2%, 8% 1%, 15% 2%, 24% 0, 34% 2%, 45% 1%, 56% 2%, 67% 0, 77% 2%, 88% 1%, 99% 2%, 98% 15%, 100% 28%, 99% 43%, 100% 57%, 98% 72%, 100% 86%, 99% 98%, 87% 99%, 76% 98%, 65% 100%, 54% 98%, 43% 100%, 31% 98%, 20% 100%, 9% 98%, 1% 99%, 2% 85%, 0 72%, 2% 57%, 0 43%, 2% 29%, 0 15%);
+}
+.course-hero-art .thumb { width: 100%; height: 100%; object-fit: cover; }
+.stats { position: relative; z-index: 2; border-color: #eadfce; background: #fffdf8; }
+.stats svg { color: #d45216; background: #fff0d5; }
+.tabs { background: #fffdf8; border-color: #e9ddcb; }
+.tabs button:hover, .tabs button:focus-visible { color: #a94312; border-bottom-color: var(--orange); }
+.block, .side-card { background: rgba(255, 253, 248, .96); border-color: #e9ddcb; box-shadow: 0 7px 22px rgba(48, 43, 29, .045); }
+.block h2, .side-card h2 { color: #183b30; }
+.module { border-color: #e9ddcb; }
+.module > button { background: #fffdf8; }
+.module.is-open > button { background: #fff2d9; }
+.module-number { background: #246443; }
+.module li + li { border-top-color: #eee6d9; }
+.skills span { background: #f0f3e8; border-color: #dce7ce; color: #315b38; }
+.side-card--cert { background: linear-gradient(145deg, #fff0ce, #fffaf1); border-color: #f2d594; }
+.video-frame { border-radius: 18px; box-shadow: 0 8px 24px rgba(24, 35, 27, .13); }
+.faq > div + div { border-color: #eee6d9; }
+
+/* Acceso y registro */
+.auth { padding-block: clamp(30px, 5vw, 62px) 20px; gap: clamp(24px, 5vw, 62px); }
+.auth-aside {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 28px;
+  color: #fffdf2;
+  background: linear-gradient(145deg, #1c563d, #103e31 78%);
+  box-shadow: 0 18px 42px rgba(18, 51, 40, .18);
+}
+.auth-aside::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 22%;
+  background: url('/images/academy-green-mountain.png') center 45% / 100% 400% no-repeat;
+  opacity: .32;
+}
+.auth-aside .pill { color: #234332; background: #ffe19a; border: 0; }
+.auth-aside h2 { color: #fffdf2; max-width: 480px; line-height: 1.2; }
+.auth-aside li svg { color: #ffd16c; background: rgba(255, 255, 255, .13); }
+.auth-aside img {
+  position: relative;
+  width: min(100%, 400px);
+  max-height: 230px;
+  margin: 26px auto -12px;
+  object-fit: cover;
+  border: 8px solid #fffdf5;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  clip-path: polygon(1% 2%, 15% 0, 30% 2%, 45% 0, 60% 2%, 78% 0, 99% 2%, 98% 25%, 100% 50%, 98% 75%, 99% 98%, 80% 100%, 60% 98%, 40% 100%, 20% 98%, 1% 100%, 2% 70%, 0 45%, 2% 22%);
+  box-shadow: 0 12px 24px rgba(5, 27, 17, .24);
+}
+.auth-form {
+  border: 1px solid #e9ddcb;
+  border-top: 6px solid var(--orange);
+  background: rgba(255, 253, 248, .98);
+  box-shadow: 0 16px 42px rgba(48, 43, 29, .09);
+}
+.auth-form h1 { color: #173b30; font-size: clamp(24px, 3vw, 30px); letter-spacing: -.5px; }
+.auth-form > p { line-height: 1.6; }
+.auth-form .auth-switch { color: var(--muted); }
+.auth-switch a, .pending a { color: #b54a16; }
+.panel input { border-color: #ded5c6; background: #fffefa; border-radius: 13px; }
+.panel input:focus { outline: 3px solid rgba(245, 174, 50, .22); border-color: #d79617; }
+
+/* Mi aprendizaje, certificados y cuenta */
+.account { padding-block: clamp(28px, 4.5vw, 54px) 16px; }
+.account-head {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #fffdf7 0%, #fff3dc 100%);
+  border: 1px solid #eee0c9;
+  border-left: 6px solid #1c6845;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 26px) clamp(20px, 3.5vw, 32px);
+  box-shadow: 0 8px 24px rgba(48, 43, 29, .06);
+}
+.account-head::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: -2px;
+  width: 150px;
+  height: 38px;
+  opacity: .6;
+  background: url('/images/academy-green-mountain.png') center 47% / 240% 400% no-repeat;
+  pointer-events: none;
+}
+.account-head h1 { color: #153b30; font-size: clamp(25px, 3.2vw, 34px); letter-spacing: -.7px; }
+.account-head p { max-width: 700px; }
+.account .empty { border-style: solid; border-color: #eadfce; background: rgba(255, 253, 248, .96); box-shadow: 0 10px 28px rgba(48, 43, 29, .06); }
+.account .panel { margin-bottom: 20px; background: rgba(255, 253, 248, .97); border-color: #eadfce; border-radius: 22px; }
+.account .panel h2 { color: #183b30; }
+.my-course { border-color: #e9ddcb; background: #fffdf8; }
+.my-course .course-body { padding: 19px 21px 22px; }
+.my-course .bar { height: 10px; background: #e7eadc; }
+.my-course .bar span { background: linear-gradient(90deg, #256443, #71a94e); }
+.certificate { border-color: #e9ddcb; background: #fffdf8; }
+.certificate-preview { position: relative; background: #f5f1e6 url('/img/matrizfondo.webp') center / 380px auto; }
+.certificate-preview::after { content: ''; position: absolute; inset: auto 0 0; height: 7px; background: linear-gradient(90deg, #23603e, #e6b221 35%, #cf5260 62%, #e6b221 78%, #23603e); }
+.certificate-body { padding: 20px 22px 22px; }
+.certificate-body code { background: #f5efdf; color: #244536; }
+.pending { background: #fff4d9; border-color: #efd48a; }
+
+/* Aula: mesa de estudio con superficies suaves y estados verdes. */
+.route-aula { background-color: #f5f2e9; }
+.room { gap: 14px; padding: 14px; }
+.outline, .tools, .lesson { border-color: #e7ddcd; background: #fffdf8; box-shadow: 0 8px 24px rgba(35, 43, 31, .07); }
+.outline-head { background: linear-gradient(110deg, #fff4d9, #fffdf8); }
+.outline-progress .bar span { background: linear-gradient(90deg, #256443, #77a957); }
+.outline-module { background: #fffdf8; border-color: #eee6d9; }
+.outline-module:hover { background: #fff5df; }
+.outline-lesson.is-selected { background: #f0f4e8; box-shadow: inset 3px 0 0 #26704a; }
+.outline-lesson.is-selected .outline-check { color: #26704a; }
+.chip { background: #e8f0df; color: #315c37; }
+.chip--module { background: #fff0d2; color: #a34a13; }
+.tools { background: #fffaf0; }
+.tools button { color: #266344; }
+.tools button:hover, .tools button.is-active { background: #fff0d2; color: #a74613; }
+.tool-panel { background: #fffdf8; border-color: #e7ddcd; }
+.tool-body textarea { background: #fffefa; border-color: #dfd5c6; }
+.quiz fieldset { border-color: #e7ddcd; background: #fffefa; }
+.quiz label { border-color: #e7ddcd; background: #fffdf8; }
+.quiz label.is-chosen { border-color: #dfa42b; background: #fff4d7; }
+.dialog { background: #fffdf8; border: 1px solid #e7ddcd; border-top: 7px solid var(--orange); }
+.dialog-icon { background: linear-gradient(145deg, #266444, #174632); color: #ffe08b; }
+
+@media (max-width: 920px) {
+  .course-hero-layout { padding-bottom: 48px; }
+  .course-hero-art { width: min(86%, 560px); margin-inline: auto; }
+  .stats { margin-bottom: 2px; }
+  .auth-aside { order: 0; }
+  .auth-form { order: 1; }
+}
+@media (max-width: 640px) {
+  .status { width: calc(100% - 28px); min-height: 300px; margin: 22px auto 34px; border-radius: 19px; padding: 28px 18px; }
+  .course-hero-layout { gap: 18px; padding-top: 25px; padding-bottom: 40px; }
+  .course-hero h1 { font-size: clamp(27px, 8vw, 36px); }
+  .course-hero p { font-size: 14px; }
+  .course-hero-art { width: 91%; }
+  .course-hero::after { height: 42px; }
+  .stats { transform: translateY(18px); }
+  .stats > div { min-height: 72px; }
+  .tabs { margin-top: 44px; border-radius: 14px; }
+  .course-columns { margin-top: 18px; }
+  .account { padding-top: 24px; }
+  .account-head { align-items: flex-start; padding: 18px; }
+  .account-head .btn { white-space: normal; text-align: center; }
+  .certificate-actions .btn { flex: 1 1 145px; }
+  .auth { padding-top: 20px; }
+  .auth-aside { padding: 23px; border-radius: 22px; }
+  .auth-aside img { max-height: 185px; }
+  .room { padding: 10px 10px 88px; }
+  .lesson { border-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-hero-art, .my-course, .certificate { transition: none; }
+}
