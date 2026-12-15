@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import {
-  ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Check, ChevronDown, ClipboardCheck,
-  Clock, FileText, GraduationCap, Layers3, PlayCircle,
+  ArrowLeft, Award, BookOpen, Check, ChevronDown, ClipboardCheck,
+  Clock, FileText, Layers3, PlayCircle,
 } from 'lucide-react';
-import { CourseCard, Thumbnail } from '../components/CourseCard';
+import { CourseCard } from '../components/CourseCard';
 import { VideoPlayer } from '../components/Media';
 import { Failure, Loading } from '../components/Status';
 import { api, mediaUrl } from '../lib/api';
@@ -15,14 +15,10 @@ import type { CourseCardData, CourseDetail, LessonType, MyCourse } from '../type
 
 export const LESSON_ICONS: Record<LessonType, typeof PlayCircle> = { video: PlayCircle, reading: BookOpen, quiz: ClipboardCheck };
 
-const faqs = (course: CourseDetail) => [
+const LESSON_LABELS: Record<LessonType, string> = { video: 'Video', reading: 'Lectura', quiz: 'Evaluación' };
+
+const FAQS = [
   { question: '¿El curso tiene algún costo?', answer: 'No. Los cursos de WFF Academy son gratuitos. Solo necesitas crear una cuenta para guardar tu avance.' },
-  {
-    question: '¿Cómo obtengo mi certificado?',
-    answer: course.certificate_enabled
-      ? `Completa todas las clases${course.has_quiz ? ` y aprueba las evaluaciones con al menos ${course.pass_score}%` : ''}. El certificado se genera automáticamente a nombre de tu cuenta y queda guardado en «Mis certificados».`
-      : 'Este curso no entrega certificado. Tu avance queda registrado en «Mis cursos».',
-  },
   { question: '¿Puedo estudiar a mi ritmo?', answer: 'Sí. Tu avance se guarda en tu cuenta y puedes continuar cuando quieras, desde el celular o la computadora.' },
   { question: '¿Cómo se valida un certificado?', answer: 'Cada certificado tiene un código y un código QR que cualquier persona puede consultar en la web del WFF Perú.' },
 ];
@@ -33,7 +29,7 @@ export function Curso({ slug }: { slug: string }) {
   const mine = useLoad(`mine:${student?.id ?? 0}`, () => (student ? api.get<MyCourse[]>('/academy/me/courses') : Promise.resolve([])));
   const all = useLoad('courses', () => api.get<CourseCardData[]>('/academy/courses'));
   const [closed, setClosed] = useState<number[]>([]);
-  const [faq, setFaq] = useState(0);
+  const [faq, setFaq] = useState(-1);
 
   if (error) {
     return (
@@ -51,31 +47,37 @@ export function Curso({ slug }: { slug: string }) {
     .filter((item) => item.id !== course.id)
     .sort((a, b) => Number(b.categories.some((c) => course.categories.includes(c))) - Number(a.categories.some((c) => course.categories.includes(c))))
     .slice(0, 3);
+  const people = [{ name: course.instructor_name, role: course.instructor_role, bio: course.instructor_bio, photo: course.instructor_photo }, ...(course.co_instructors ?? [])];
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <div className="course-page">
       <section className="course-hero" aria-labelledby="course-title">
-        <div className="container course-hero-layout">
-          <div>
-            <a className="back-link" href={routes.cursos()}><ArrowLeft size={16} /> Todos los cursos</a>
-            <span className="pill"><GraduationCap size={18} /> Curso gratuito</span>
-            <h1 id="course-title">{course.title}</h1>
-            <p>{course.summary}</p>
-            <div className="course-actions">
-              <a className="btn btn-gradient btn-lg" href={target}>{action} <ArrowRight size={18} /></a>
-              {progress?.certificate && <a className="btn btn-ghost btn-lg" href={routes.certificados}><Award size={18} /> Ver mi certificado</a>}
-            </div>
-            {!student && <small>Ingresa o crea una cuenta para guardar tu avance.</small>}
+        <div className="container course-hero-body">
+          <a className="back-link" href={routes.cursos()}><ArrowLeft size={16} /> Todos los cursos</a>
+          <h1 id="course-title">{course.title}</h1>
+          <p className="course-hero-summary">{course.summary}</p>
+
+          <div className="course-hero-people">
+            {course.categories.map((category) => <span className="course-tag" key={category}>{category}</span>)}
+            {course.in_progress && <span className="release-note"><Clock size={15} /> {course.release_note || 'Se publican nuevas clases periódicamente'}</span>}
           </div>
-          <div className="course-hero-art"><Thumbnail src={course.thumbnail} title={course.title} /></div>
+
+          <div className="course-actions">
+            <a className="btn btn-gradient course-cta" href={target}>
+              <strong>{action}</strong>
+              <small>A tu propio ritmo</small>
+            </a>
+            {progress?.certificate && <a className="btn btn-ghost btn-lg" href={routes.certificados}><Award size={18} /> Ver mi certificado</a>}
+          </div>
+          {!student && <p className="course-hero-hint">Ingresa o crea una cuenta para guardar tu avance.</p>}
         </div>
         <div className="container">
           <div className="stats">
-            <div><Award /><span><strong>{course.certificate_enabled ? 'Con certificado' : 'Sin certificado'}</strong><small>{course.certificate_enabled ? 'Verificable en línea' : 'Aprendizaje libre'}</small></span></div>
-            <div><Layers3 /><span><strong>{plural(course.modules_count, 'módulo', 'módulos')}</strong><small>{plural(course.lessons_count, 'clase', 'clases')}</small></span></div>
-            <div><Clock /><span><strong>{duration(course.minutes)}</strong><small>A tu propio ritmo</small></span></div>
-            <div><BarChart3 /><span><strong>Nivel {course.level.toLowerCase()}</strong><small>{course.categories[0] ?? 'WFF Academy'}</small></span></div>
+            <div><strong>{plural(course.modules_count, 'módulo', 'módulos')}</strong><small>{plural(course.lessons_count, 'clase', 'clases')}</small></div>
+            <div><strong>{course.certificate_enabled ? 'Con certificado' : 'Sin certificado'}</strong><small>{course.certificate_enabled ? 'Verificable en línea' : 'Aprendizaje libre'}</small></div>
+            <div><strong>Nivel {course.level.toLowerCase()}</strong><small>{course.categories[0] ?? 'WFF Academy'}</small></div>
+            <div><strong>{duration(course.minutes)}</strong><small>Duración total</small></div>
           </div>
         </div>
       </section>
@@ -111,29 +113,46 @@ export function Curso({ slug }: { slug: string }) {
             </div>
           </section>
 
-          <section className="block" id="modulos">
-            <h2>Contenido del curso</h2>
-            <p className="intro">
-              {plural(course.modules_count, 'módulo', 'módulos')} · {plural(course.lessons_count, 'clase', 'clases')}
-              {course.materials_count > 0 && <> · <FileText size={14} /> {plural(course.materials_count, 'material descargable', 'materiales descargables')}</>}
-            </p>
+          <section className="block syllabus" id="modulos">
+            <header className="syllabus-head">
+              <h2>Contenido del curso</h2>
+              <ul>
+                <li><Layers3 size={15} /> {plural(course.modules_count, 'módulo', 'módulos')}</li>
+                <li><PlayCircle size={15} /> {plural(course.lessons_count, 'clase', 'clases')}</li>
+                <li><Clock size={15} /> {duration(course.minutes)}</li>
+                {course.materials_count > 0 && <li><FileText size={15} /> {plural(course.materials_count, 'material', 'materiales')}</li>}
+              </ul>
+            </header>
             {course.modules.map((module, index) => {
               const open = !closed.includes(module.id);
               return (
-                <div className={`module ${open ? 'is-open' : ''}`} key={module.id}>
-                  <button type="button" aria-expanded={open} onClick={() => setClosed(open ? [...closed, module.id] : closed.filter((id) => id !== module.id))}>
-                    <span className="module-number">{index + 1}</span>
-                    <span><strong>{module.title}</strong><small>{plural(module.lessons.length, 'clase', 'clases')} · {duration(module.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0))}</small></span>
-                    <ChevronDown size={20} />
-                  </button>
+                <div className={`syllabus-module ${open ? 'is-open' : ''}`} key={module.id}>
+                  <h3>
+                    <button type="button" aria-expanded={open} onClick={() => setClosed(open ? [...closed, module.id] : closed.filter((id) => id !== module.id))}>
+                      <span>
+                        <small>Módulo {index + 1} · {duration(module.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0))}</small>
+                        <strong>{module.title}</strong>
+                      </span>
+                      <ChevronDown size={20} />
+                    </button>
+                  </h3>
                   {open && (
-                    <ul>
+                    <ol>
                       {module.lessons.map((lesson) => {
                         const Icon = LESSON_ICONS[lesson.type];
                         const done = progress?.completed_lesson_ids.includes(lesson.id);
-                        return <li key={lesson.id}><Icon size={17} /><span>{lesson.title}</span><small>{done ? <><Check size={13} /> Completada</> : `${lesson.minutes} min`}</small></li>;
+                        return (
+                          <li className={`is-${lesson.type} ${done ? 'is-done' : ''}`} key={lesson.id}>
+                            <span className="syllabus-node" aria-hidden="true">{done ? <Check size={18} /> : <Icon size={18} />}</span>
+                            <div>
+                              <small>{LESSON_LABELS[lesson.type]}{done && ' · Completada'}</small>
+                              <strong>{lesson.title}</strong>
+                            </div>
+                            <span className="syllabus-time">{lesson.minutes} min</span>
+                          </li>
+                        );
                       })}
-                    </ul>
+                    </ol>
                   )}
                 </div>
               );
@@ -142,13 +161,17 @@ export function Curso({ slug }: { slug: string }) {
         </div>
 
         <aside className="course-side" aria-label="Información del curso">
-          <section className="side-card">
-            <h2>Dicta el curso</h2>
-            <div className="instructor">
-              {course.instructor_photo ? <img src={mediaUrl(course.instructor_photo)} alt="" /> : <span aria-hidden="true">{initials(course.instructor_name)}</span>}
-              <div><strong>{course.instructor_name}</strong>{course.instructor_role && <small>{course.instructor_role}</small>}</div>
-            </div>
-            {course.instructor_bio && <p>{course.instructor_bio}</p>}
+          <section className="side-card" id="docentes">
+            <h2>Docentes:</h2>
+            {people.map((person, index) => (
+              <div className="instructor-entry" key={index}>
+                <div className="instructor">
+                  {person.photo ? <img src={mediaUrl(person.photo)} alt="" /> : <span aria-hidden="true">{initials(person.name)}</span>}
+                  <div><strong>{person.name}</strong>{person.role && <small>{person.role}</small>}</div>
+                </div>
+                {person.bio && <p>{person.bio}</p>}
+              </div>
+            ))}
           </section>
           <section className="side-card">
             <h2>Ofrecido por</h2>
@@ -172,15 +195,23 @@ export function Curso({ slug }: { slug: string }) {
             <div className="course-grid">{related.map((item) => <CourseCard key={item.id} course={item} />)}</div>
           </section>
         )}
-        <section className="block" id="preguntas">
+        <section className="faq" id="preguntas">
           <h2>Preguntas frecuentes</h2>
-          <div className="faq">
-            {faqs(course).map((item, index) => (
-              <div key={item.question}>
-                <button type="button" aria-expanded={faq === index} onClick={() => setFaq(faq === index ? -1 : index)}>{item.question}<ChevronDown size={18} /></button>
-                {faq === index && <p>{item.answer}</p>}
-              </div>
-            ))}
+          <div className="faq-list">
+            {FAQS.map(({ question, answer }, index) => {
+              const open = faq === index;
+              return (
+                <div className={`faq-item ${open ? 'is-open' : ''}`} key={question}>
+                  <h3>
+                    <button type="button" id={`faq-q${index}`} aria-expanded={open} aria-controls={`faq-a${index}`} onClick={() => setFaq(open ? -1 : index)}>
+                      <ChevronDown size={18} />
+                      <span>{question}</span>
+                    </button>
+                  </h3>
+                  <p id={`faq-a${index}`} role="region" aria-labelledby={`faq-q${index}`} hidden={!open}>{answer}</p>
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

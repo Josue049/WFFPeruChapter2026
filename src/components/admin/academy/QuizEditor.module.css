@@ -1,0 +1,48 @@
+/* Mismo diseño que la evaluación del estudiante (wff-academy: aula.css). */
+.board { border: 1px solid #e5dace; border-radius: 16px; overflow: hidden; background: #f2f2f2; min-width: 0; }
+.progress { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 10px 18px; background: #fff; font-size: 13px; font-weight: 700; color: #12382d; }
+.progress progress { flex: 1; min-width: 60px; height: 8px; accent-color: #864cbf; }
+.drop { border: 0; background: none; padding: 0; color: #b23b2a; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.board input.question { width: 100%; border: 0; border-bottom: 3px solid #e1e1e1; border-radius: 0; background: #fff; padding: 18px; text-align: center; font: inherit; font-size: 22px; font-weight: 700; color: #333; }
+.stage { display: grid; grid-template-columns: 110px minmax(0, 1fr) 110px; align-items: center; justify-items: center; gap: 10px; padding: 14px; }
+.media { display: grid; justify-items: center; gap: 8px; width: 100%; max-width: 360px; min-width: 0; font-size: 12px; }
+.media > div { min-width: 0; max-width: 100%; }
+.stage .media img { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.timer { display: grid; justify-items: center; align-content: center; width: 96px; height: 96px; border-radius: 50%; background: #864cbf; color: #fff; font-size: 11px; font-weight: 600; }
+.board .timer select { border: 0; background: transparent; color: #fff; font: inherit; font-size: 26px; font-weight: 700; text-align: center; cursor: pointer; }
+.timer option { color: #222; font-size: 14px; }
+.total { display: grid; justify-items: center; margin: 0; color: #173229; }
+.total strong { font-size: 28px; }
+.total small { font-size: 12px; font-weight: 600; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 8px; }
+.options > div { display: flex; align-items: center; gap: 10px; min-height: 84px; padding: 10px 12px; border-radius: 6px; box-shadow: inset 0 -5px rgba(0, 0, 0, .16); color: #fff; }
+.options > div:nth-child(4n + 1) { background: #e21b3c; }
+.options > div:nth-child(4n + 2) { background: #1368ce; }
+.options > div:nth-child(4n + 3) { background: #b37d00; }
+.options > div:nth-child(4n) { background: #26890c; }
+.options > div.correct { outline: 4px solid #12382d; outline-offset: -4px; }
+.shape { flex: none; width: 28px; height: 28px; background: #fff; }
+.board input.text { flex: 1; min-width: 0; border: 0; border-bottom: 1px dashed rgba(255, 255, 255, .6); border-radius: 0; background: transparent; padding: 6px 2px; color: #fff; font: inherit; font-size: 15px; font-weight: 700; }
+.text::placeholder { color: rgba(255, 255, 255, .75); }
+.board input:focus-visible { outline: 2px solid #12382d; outline-offset: -2px; }
+.mark, .remove { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 2px solid #fff; border-radius: 50%; background: transparent; color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+.mark { color: transparent; }
+.mark:hover { color: rgba(255, 255, 255, .7); }
+.mark[aria-pressed='true'] { background: #fff; color: #12382d; font-weight: 800; }
+.remove { border-color: transparent; }
+.remove:disabled { opacity: .35; cursor: default; }
+.add { margin: 10px 8px; border: 1px dashed #864cbf; border-radius: 99px; background: #fff; padding: 7px 14px; color: #5b2d8a; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.add:disabled { opacity: .45; cursor: default; }
+.options > div:nth-child(1) .shape { clip-path: polygon(50% 4%, 100% 94%, 0 94%); }
+.options > div:nth-child(2) .shape { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.options > div:nth-child(3) .shape { clip-path: circle(50%); }
+.options > div:nth-child(4) .shape { clip-path: inset(5%); }
+.options > div:nth-child(5) .shape { clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 79% 92%, 50% 70%, 21% 92%, 31% 57%, 2% 35%, 38% 35%); }
+.options > div:nth-child(6) .shape { clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+.options > div:nth-child(7) .shape { clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.options > div:nth-child(8) .shape { clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
+@media (max-width: 760px) {
+  .options { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: 1fr 1fr; }
+  .media { grid-column: 1 / -1; grid-row: 1; }
+}

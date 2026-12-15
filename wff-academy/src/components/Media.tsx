@@ -22,7 +22,7 @@ export function embedUrl(value: string): string | null {
   return null;
 }
 
-export function VideoPlayer({ url, poster, title, onEnded }: { url: string; poster?: string; title: string; onEnded?: () => void }) {
+export function VideoPlayer({ url, poster, title, onEnded }: { url: string; poster?: string; title: string; onEnded?: (video: HTMLVideoElement) => void }) {
   const embed = embedUrl(url);
   if (embed) {
     return (
@@ -35,7 +35,7 @@ export function VideoPlayer({ url, poster, title, onEnded }: { url: string; post
   if (isFile) {
     return (
       <div className="video-frame">
-        <video controls playsInline preload="metadata" src={mediaUrl(url)} poster={poster ? mediaUrl(poster) : undefined} onEnded={onEnded}>
+        <video controls playsInline preload="metadata" src={mediaUrl(url)} poster={poster ? mediaUrl(poster) : undefined} onEnded={event => onEnded?.(event.currentTarget)}>
           Tu navegador no puede reproducir este video.
         </video>
       </div>

@@ -15,57 +15,14 @@
 .status p { font-size: 15px; }
 .status > svg:not(.spin) { color: var(--coral); stroke-width: 1.8; }
 
-/* Detalle de curso */
-.course-hero {
-  position: relative;
-  overflow: hidden;
-  border: 0;
-  background: linear-gradient(180deg, rgba(255, 250, 241, .9), rgba(255, 250, 241, .65));
-}
-.course-hero::after {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: auto 0 0;
-  height: 60px;
-  background: url('/images/academy-green-mountain.png') center 46% / 103% 400% no-repeat;
-  pointer-events: none;
-}
-.course-hero-layout { position: relative; z-index: 1; padding-top: clamp(30px, 4vw, 50px); padding-bottom: 52px; }
-.course-hero h1 { max-width: 680px; font-size: clamp(30px, 4vw, 48px); line-height: 1.12; color: #12382d; }
-.course-hero p { max-width: 640px; font-size: 16px; }
-.course-hero small { color: #4e6359; }
-.back-link { color: #176345; }
-.course-hero .pill { background: #ffe5a1; border-color: transparent; color: #17392d; }
-.course-hero-art {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 16 / 10;
-  height: auto;
-  padding: 11px;
-  border: 0;
-  border-radius: 0;
-  background: #fffdf5;
-  box-shadow: none;
-  filter: drop-shadow(0 9px 10px rgba(41, 39, 27, .17));
-  clip-path: polygon(1% 2%, 8% 1%, 15% 2%, 24% 0, 34% 2%, 45% 1%, 56% 2%, 67% 0, 77% 2%, 88% 1%, 99% 2%, 98% 15%, 100% 28%, 99% 43%, 100% 57%, 98% 72%, 100% 86%, 99% 98%, 87% 99%, 76% 98%, 65% 100%, 54% 98%, 43% 100%, 31% 98%, 20% 100%, 9% 98%, 1% 99%, 2% 85%, 0 72%, 2% 57%, 0 43%, 2% 29%, 0 15%);
-}
-.course-hero-art .thumb { width: 100%; height: 100%; object-fit: cover; }
-.stats { position: relative; z-index: 2; border-color: #eadfce; background: #fffdf8; }
-.stats svg { color: #d45216; background: #fff0d5; }
+/* Detalle de curso (hero en curso.css) */
 .tabs { background: #fffdf8; border-color: #e9ddcb; }
 .tabs button:hover, .tabs button:focus-visible { color: #a94312; border-bottom-color: var(--orange); }
 .block, .side-card { background: rgba(255, 253, 248, .96); border-color: #e9ddcb; box-shadow: 0 7px 22px rgba(48, 43, 29, .045); }
 .block h2, .side-card h2 { color: #183b30; }
-.module { border-color: #e9ddcb; }
-.module > button { background: #fffdf8; }
-.module.is-open > button { background: #fff2d9; }
-.module-number { background: #246443; }
-.module li + li { border-top-color: #eee6d9; }
 .skills span { background: #f0f3e8; border-color: #dce7ce; color: #315b38; }
 .side-card--cert { background: linear-gradient(145deg, #fff0ce, #fffaf1); border-color: #f2d594; }
 .video-frame { border-radius: 18px; box-shadow: 0 8px 24px rgba(24, 35, 27, .13); }
-.faq > div + div { border-color: #eee6d9; }
 
 /* Acceso y registro */
 .auth { padding-block: clamp(30px, 5vw, 62px) 20px; gap: clamp(24px, 5vw, 62px); }
@@ -173,28 +130,15 @@
 .tools button:hover, .tools button.is-active { background: #fff0d2; color: #a74613; }
 .tool-panel { background: #fffdf8; border-color: #e7ddcd; }
 .tool-body textarea { background: #fffefa; border-color: #dfd5c6; }
-.quiz fieldset { border-color: #e7ddcd; background: #fffefa; }
-.quiz label { border-color: #e7ddcd; background: #fffdf8; }
-.quiz label.is-chosen { border-color: #dfa42b; background: #fff4d7; }
 .dialog { background: #fffdf8; border: 1px solid #e7ddcd; border-top: 7px solid var(--orange); }
 .dialog-icon { background: linear-gradient(145deg, #266444, #174632); color: #ffe08b; }
 
 @media (max-width: 920px) {
-  .course-hero-layout { padding-bottom: 48px; }
-  .course-hero-art { width: min(86%, 560px); margin-inline: auto; }
-  .stats { margin-bottom: 2px; }
   .auth-aside { order: 0; }
   .auth-form { order: 1; }
 }
 @media (max-width: 640px) {
   .status { width: calc(100% - 28px); min-height: 300px; margin: 22px auto 34px; border-radius: 19px; padding: 28px 18px; }
-  .course-hero-layout { gap: 18px; padding-top: 25px; padding-bottom: 40px; }
-  .course-hero h1 { font-size: clamp(27px, 8vw, 36px); }
-  .course-hero p { font-size: 14px; }
-  .course-hero-art { width: 91%; }
-  .course-hero::after { height: 42px; }
-  .stats { transform: translateY(18px); }
-  .stats > div { min-height: 72px; }
   .tabs { margin-top: 44px; border-radius: 14px; }
   .course-columns { margin-top: 18px; }
   .account { padding-top: 24px; }
@@ -209,5 +153,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .course-hero-art, .my-course, .certificate { transition: none; }
+  .my-course, .certificate { transition: none; }
 }

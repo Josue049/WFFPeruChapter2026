@@ -3,25 +3,18 @@ import { useCallback, useEffect, useState } from "react";
 import { ACADEMY_URL } from "../../../config/api";
 import type { AcademyApi } from "../../../services/academy";
 import { certificatesApi } from "../../../services/certificates";
-import { ACADEMY_CATEGORIES } from "../../../types/academy";
-import type { AcademyCourse, AcademyLimits, CourseLevel } from "../../../types/academy";
+import type { AcademyCourse, AcademyLimits } from "../../../types/academy";
 import type { CertificateType, CertificateTypeOption } from "../../../types/certificates";
 import forms from "../AdminForms.module.css";
-import { ImageField } from "../ImageField";
 import styles from "./Academy.module.css";
-import { emptyCourse, findProblem, move, newLesson, newModule, toDraft, toInput } from "./courseDraft";
+import { emptyCourse, findProblem, toDraft, toInput } from "./courseDraft";
 import type { CourseDraft, LessonDraft, ModuleDraft } from "./courseDraft";
-import { LESSON_TYPES, LessonEditor } from "./LessonEditor";
+import { ClassroomEditor } from "./ClassroomEditor";
 import { MaterialsEditor } from "./MaterialsEditor";
-import { UploadField } from "./UploadField";
+import { CoursePageEditor } from "./CoursePageEditor";
+import page from "./CoursePageEditor.module.css";
 
 type Tab = "info" | "lessons" | "materials" | "certificate";
-
-const THUMBNAIL_ASPECTS = [
-  { label: "Miniatura 16:10 (recomendado)", value: 16 / 10 },
-  { label: "Horizontal 16:9", value: 16 / 9 },
-  { label: "Original", value: null },
-];
 
 interface CourseEditorProps {
   api: AcademyApi;
@@ -180,95 +173,14 @@ export function CourseEditor({ api, token, course, onClose, onSaved }: CourseEdi
       </div>
 
       {/* Las pestañas se ocultan sin desmontarse: una subida en curso no se pierde al cambiar. */}
-      <section className={styles.panel} hidden={tab !== "info"}>
-        <div className={forms.field}><label>Título del curso *<input value={draft.title} maxLength={200} onChange={(event) => patch({ title: event.target.value })} /></label></div>
-        <div className={forms.field}>
-          <label>Resumen<textarea rows={2} value={draft.summary} maxLength={400} onChange={(event) => patch({ summary: event.target.value })} /></label>
-          <small>Se muestra en la tarjeta y en la cabecera del curso. {draft.summary.length}/400</small>
-        </div>
-        <ImageField label="Miniatura del curso" help="Es la imagen que aparece en el catálogo. Obligatoria para publicar." value={draft.thumbnail} token={token} aspects={THUMBNAIL_ASPECTS} maxOutputWidth={1600} onChange={(thumbnail) => patch({ thumbnail })} />
-        <div className={forms.field}><label>Descripción completa<textarea rows={6} value={draft.description} maxLength={20000} onChange={(event) => patch({ description: event.target.value })} /></label></div>
-        <fieldset className={styles.chips}>
-          <legend>Áreas temáticas</legend>
-          {ACADEMY_CATEGORIES.map((category) => (
-            <label key={category}>
-              <input type="checkbox" checked={draft.categories.includes(category)} onChange={(event) => patch({ categories: event.target.checked ? [...draft.categories, category] : draft.categories.filter((item) => item !== category) })} />
-              {category}
-            </label>
-          ))}
-        </fieldset>
-        <div className={forms.threeColumns}>
-          <div className={forms.field}><label>Nivel<select value={draft.level} onChange={(event) => patch({ level: event.target.value as CourseLevel })}><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select></label></div>
-          <div className={forms.field}><label>Orden en el catálogo<input type="number" min={0} max={10000} value={draft.position} onChange={(event) => patch({ position: Math.min(10000, Math.max(0, Math.round(Number(event.target.value)) || 0)) })} /></label><small>Los números menores van primero.</small></div>
-          <label className={styles.check}><input type="checkbox" checked={draft.featured} onChange={(event) => patch({ featured: event.target.checked })} /> Curso destacado</label>
-        </div>
-        <div className={forms.twoColumns}>
-          <div className={forms.field}><label>Qué aprenderás (una idea por línea)<textarea rows={5} value={draft.outcomes} onChange={(event) => patch({ outcomes: event.target.value })} /></label></div>
-          <div className={forms.field}><label>Habilidades (una por línea)<textarea rows={5} value={draft.skills} onChange={(event) => patch({ skills: event.target.value })} /></label></div>
-        </div>
-        <UploadField label="Video de presentación (opcional)" value={draft.intro_video_url} accept="video/mp4,video/webm,.mp4,.webm" maxMb={limits?.video_mb} placeholder="Enlace de YouTube o Vimeo, o sube un MP4" upload={api.uploadVideo} onBusy={onBusy} onChange={(intro_video_url) => patch({ intro_video_url })} />
-        <h3 className={styles.heading}>Quién dicta el curso</h3>
-        <div className={forms.twoColumns}>
-          <div className={forms.field}><label>Nombre *<input value={draft.instructor_name} maxLength={160} onChange={(event) => patch({ instructor_name: event.target.value })} /></label></div>
-          <div className={forms.field}><label>Cargo<input value={draft.instructor_role} maxLength={160} onChange={(event) => patch({ instructor_role: event.target.value })} /></label></div>
-        </div>
-        <div className={forms.field}><label>Reseña<textarea rows={3} value={draft.instructor_bio} maxLength={2000} onChange={(event) => patch({ instructor_bio: event.target.value })} /></label></div>
-        <ImageField label="Foto (opcional)" value={draft.instructor_photo} token={token} defaultAspectIndex={4} maxOutputWidth={800} onChange={(instructor_photo) => patch({ instructor_photo })} />
-      </section>
+      <div className={page.root} hidden={tab !== "info"}>
+        <CoursePageEditor api={api} token={token} limits={limits} draft={draft} patch={patch} onBusy={onBusy} onEditLessons={() => setTab("lessons")} />
+      </div>
 
-      <section className={styles.panel} hidden={tab !== "lessons"}>
-        <p className={styles.hint}>El estudiante termina el curso cuando completa todas las clases y aprueba cada evaluación.</p>
-        {draft.modules.map((module, moduleIndex) => (
-          <div className={styles.module} key={module.key}>
-            <div className={styles.moduleHeader}>
-              <span>Módulo {moduleIndex + 1}</span>
-              <input aria-label={`Título del módulo ${moduleIndex + 1}`} value={module.title} maxLength={200} onChange={(event) => { const title = event.target.value; patchModule(module.key, (current) => ({ ...current, title })); }} />
-              <button type="button" className={styles.iconButton} aria-label="Subir módulo" disabled={moduleIndex === 0} onClick={() => patchModules((modules) => move(modules, moduleIndex, -1))}>↑</button>
-              <button type="button" className={styles.iconButton} aria-label="Bajar módulo" disabled={moduleIndex === draft.modules.length - 1} onClick={() => patchModules((modules) => move(modules, moduleIndex, 1))}>↓</button>
-              <button type="button" className={styles.iconButton} aria-label="Quitar módulo" onClick={async () => {
-                if (module.lessons.length && !await confirmAction(`¿Quitar «${module.title}» y sus ${module.lessons.length} clases? El cambio se aplica al guardar.`, "Quitar módulo")) return;
-                patchModules((modules) => modules.filter((item) => item.key !== module.key));
-              }}>×</button>
-            </div>
-            {module.lessons.map((lesson, index) => (
-              <div className={styles.lesson} key={lesson.key}>
-                <div className={styles.lessonHeader}>
-                  <button type="button" className={styles.lessonToggle} aria-expanded={open === lesson.key} onClick={() => setOpen(open === lesson.key ? null : lesson.key)}>
-                    <span className={styles.lessonType}>{LESSON_TYPES[lesson.type]}</span>
-                    <span>{index + 1}. {lesson.title || "Clase sin título"}</span>
-                  </button>
-                  {draft.modules.length > 1 && (
-                    <select aria-label="Mover a otro módulo" value={module.key} onChange={(event) => moveToModule(module.key, lesson.key, event.target.value)}>
-                      {draft.modules.map((item, position) => <option key={item.key} value={item.key}>Módulo {position + 1}</option>)}
-                    </select>
-                  )}
-                  <button type="button" className={styles.iconButton} aria-label="Subir clase" disabled={index === 0} onClick={() => patchModule(module.key, (current) => ({ ...current, lessons: move(current.lessons, index, -1) }))}>↑</button>
-                  <button type="button" className={styles.iconButton} aria-label="Bajar clase" disabled={index === module.lessons.length - 1} onClick={() => patchModule(module.key, (current) => ({ ...current, lessons: move(current.lessons, index, 1) }))}>↓</button>
-                  <button type="button" className={styles.iconButton} aria-label="Quitar clase" onClick={() => removeLesson(module.key, lesson)}>×</button>
-                </div>
-                <div hidden={open !== lesson.key}>
-                  <LessonEditor api={api} token={token} limits={limits} lesson={lesson} onBusy={onBusy} onChange={(change) => patchLesson(module.key, lesson.key, change)} />
-                </div>
-              </div>
-            ))}
-            <div className={styles.inline}>
-              {(Object.keys(LESSON_TYPES) as (keyof typeof LESSON_TYPES)[]).map((type) => (
-                <button key={type} type="button" className={forms.secondaryButton} onClick={() => {
-                  const lesson = newLesson(type);
-                  patchModule(module.key, (current) => ({ ...current, lessons: [...current.lessons, lesson] }));
-                  setOpen(lesson.key);
-                }}>+ {LESSON_TYPES[type]}</button>
-              ))}
-            </div>
-          </div>
-        ))}
-        <button type="button" className={`${forms.primaryButton} ${styles.addButton}`} onClick={() => patchModules((modules) => [...modules, newModule(modules.length)])}>+ Agregar módulo</button>
-        <div className={`${forms.field} ${styles.narrow}`}>
-          <label>Nota mínima para aprobar evaluaciones (%)
-            <input type="number" min={1} max={100} value={draft.pass_score} onChange={(event) => patch({ pass_score: Math.min(100, Math.max(1, Math.round(Number(event.target.value)) || 1)) })} />
-          </label>
-        </div>
-      </section>
+      <div hidden={tab !== "lessons"}>
+        <ClassroomEditor api={api} token={token} limits={limits} draft={draft} selected={open} onSelect={setOpen} onBusy={onBusy}
+          onPassScore={(pass_score) => patch({ pass_score })} onModules={patchModules} onLesson={patchLesson} onMoveToModule={moveToModule} onRemoveLesson={removeLesson} />
+      </div>
 
       <section className={styles.panel} hidden={tab !== "materials"}>
         <p className={styles.hint}>Materiales generales del curso, disponibles desde cualquier clase. Los de una clase específica se agregan dentro de ella.</p>
@@ -276,8 +188,9 @@ export function CourseEditor({ api, token, course, onClose, onSaved }: CourseEdi
       </section>
 
       <section className={styles.panel} hidden={tab !== "certificate"}>
-        <label className={styles.check}><input type="checkbox" checked={draft.certificate_enabled} onChange={(event) => patch({ certificate_enabled: event.target.checked })} /> Entregar certificado al terminar el curso</label>
-        {draft.certificate_enabled && (
+        <label className={styles.check}><input type="checkbox" disabled={draft.in_progress} checked={draft.certificate_enabled && !draft.in_progress} onChange={(event) => patch({ certificate_enabled: event.target.checked })} /> Entregar certificado al terminar el curso</label>
+        {draft.in_progress && <p className={styles.hint} role="status">No se puede activar mientras el curso esté marcado como «Aún faltan clases por subir» (pestaña «Información»).</p>}
+        {draft.certificate_enabled && !draft.in_progress && (
           <div className={styles.certificate}>
             <div className={styles.stack}>
               <div className={forms.field}>

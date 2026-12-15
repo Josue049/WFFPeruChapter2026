@@ -12,6 +12,13 @@ export const ACADEMY_CATEGORIES = [
 export type LessonType = "video" | "reading" | "quiz";
 export type CourseLevel = "Principiante" | "Intermedio" | "Avanzado";
 
+export interface AcademyInstructor {
+  name: string;
+  role: string;
+  bio: string;
+  photo: string;
+}
+
 export interface AcademyMaterial {
   title: string;
   url: string;
@@ -21,6 +28,8 @@ export interface AcademyQuestion {
   question: string;
   options: string[];
   correct: number;
+  seconds?: number;
+  image?: string;
 }
 
 export interface AcademyLessonInput {
@@ -30,8 +39,12 @@ export interface AcademyLessonInput {
   minutes: number;
   body: string;
   video_url: string;
+  secondary_video_url?: string;
+  instructor_name?: string;
+  instructor_role?: string;
   poster_image: string;
   transcript: string;
+  requires_video_completion?: boolean;
   quiz: AcademyQuestion[];
   materials: AcademyMaterial[];
 }
@@ -56,6 +69,9 @@ export interface AcademyCourseInput {
   instructor_role: string;
   instructor_bio: string;
   instructor_photo: string;
+  co_instructors: AcademyInstructor[];
+  in_progress: boolean;
+  release_note: string;
   published: boolean;
   featured: boolean;
   position: number;

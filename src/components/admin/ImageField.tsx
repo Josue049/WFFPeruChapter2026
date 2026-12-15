@@ -15,6 +15,14 @@ interface UploadResponse {
   size_bytes: number;
 }
 
+const imageSize = (url: string) =>
+  new Promise<{ width: number; height: number }>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+    image.onerror = () => reject(new Error("La URL no apunta a una imagen que se pueda abrir."));
+    image.src = url;
+  });
+
 function FilePicker({
   accept,
   multiple = false,
@@ -64,6 +72,8 @@ interface ImageFieldProps {
   aspects?: CropAspect[];
   defaultAspectIndex?: number;
   maxOutputWidth?: number;
+  /** Tamaño obligatorio: los archivos se recortan a él y las URL externas se miden antes de aceptarse. */
+  exactSize?: { width: number; height: number };
 }
 
 /** Selección → recorte → optimización → subida. También permite reencuadrar la imagen ya subida. */
@@ -97,8 +107,10 @@ function useCroppedUpload({
       if (!response.ok) throw new Error("No se pudo cargar la imagen actual.");
       setPendingName(currentUrl.split("/").pop() ?? "imagen");
       setPending(await response.blob());
+      return true;
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "No se pudo cargar la imagen actual.");
+      return false;
     }
   };
 
@@ -132,8 +144,41 @@ export function ImageField({
   aspects = GENERAL_ASPECTS,
   defaultAspectIndex = 0,
   maxOutputWidth = 3200,
+  exactSize,
 }: ImageFieldProps) {
   const upload = useCroppedUpload({ token, endpoint: "/media/images", optimize: optimizeEditorialImageFile, onUploaded: onChange });
+
+  // Con tamaño obligatorio, lo escrito no se guarda hasta comprobar la imagen.
+  const [draft, setDraft] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+
+  const applyUrl = async () => {
+    const url = (draft ?? "").trim();
+    if (!exactSize || !url) return;
+    upload.setError("");
+    if (!/^https?:\/\//i.test(url)) {
+      upload.setError("Pega una URL que empiece por http:// o https://");
+      return;
+    }
+    setChecking(true);
+    try {
+      const { width, height } = await imageSize(url);
+      if (width === exactSize.width && height === exactSize.height) {
+        onChange(url);
+        setDraft(null);
+      } else if (width < exactSize.width || height < exactSize.height) {
+        upload.setError(`La imagen mide ${width} × ${height} px; debe medir al menos ${exactSize.width} × ${exactSize.height} px.`);
+      } else if (await upload.reframe(url)) {
+        setDraft(null);
+      } else {
+        upload.setError(`La imagen mide ${width} × ${height} px y su sitio no permite recortarla. Descárgala y usa «Subir imagen».`);
+      }
+    } catch (reason) {
+      upload.setError(reason instanceof Error ? reason.message : "No se pudo comprobar la imagen.");
+    } finally {
+      setChecking(false);
+    }
+  };
 
   return (
     <div className={styles.field}>
@@ -141,11 +186,22 @@ export function ImageField({
       <div className={styles.imageRow}>
         <input
           type="url"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder="https://... o sube un archivo en alta calidad"
-          required={required}
+          value={exactSize ? draft ?? (value.startsWith("http") ? value : "") : value}
+          onChange={(event) => (exactSize ? setDraft(event.target.value) : onChange(event.target.value))}
+          onKeyDown={(event) => {
+            if (exactSize && event.key === "Enter") {
+              event.preventDefault();
+              void applyUrl();
+            }
+          }}
+          placeholder={exactSize ? `https://... (${exactSize.width} × ${exactSize.height} px o más)` : "https://... o sube un archivo en alta calidad"}
+          required={required && !exactSize}
         />
+        {exactSize && (
+          <button type="button" className={styles.secondaryButton} disabled={checking || !draft?.trim()} onClick={() => void applyUrl()}>
+            {checking ? "Comprobando…" : "Usar URL"}
+          </button>
+        )}
         <FilePicker
           accept="image/jpeg,image/png,image/webp"
           disabled={upload.uploading}
@@ -173,6 +229,7 @@ export function ImageField({
           aspects={aspects}
           defaultAspectIndex={defaultAspectIndex}
           maxOutputWidth={maxOutputWidth}
+          outputSize={exactSize}
           onConfirm={(file) => void upload.confirm(file)}
           onCancel={upload.cancel}
         />

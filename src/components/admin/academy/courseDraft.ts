@@ -29,7 +29,8 @@ export const newLesson = (type: LessonType = "video"): LessonDraft => ({
   video_url: "",
   poster_image: "",
   transcript: "",
-  quiz: type === "quiz" ? [{ question: "", options: ["", ""], correct: 0 }] : [],
+  requires_video_completion: false,
+  quiz: type === "quiz" ? [{ question: "", options: ["", ""], correct: 0, seconds: 30 }] : [],
   materials: [],
 });
 
@@ -53,6 +54,9 @@ export const emptyCourse = (): CourseDraft => ({
   instructor_role: "",
   instructor_bio: "",
   instructor_photo: "",
+  co_instructors: [],
+  in_progress: false,
+  release_note: "",
   published: false,
   featured: false,
   position: 0,
@@ -95,6 +99,8 @@ function lessonInput(lesson: LessonDraft): AcademyLessonInput {
   const input: AcademyLessonInput & { key?: string } = {
     ...lesson,
     quiz: lesson.type === "quiz" ? lesson.quiz : [],
+    // Una evaluación no tiene docente propio.
+    ...(lesson.type === "quiz" && { instructor_name: "", instructor_role: "" }),
     materials: materials(lesson.materials),
   };
   delete input.key; // la API rechaza campos desconocidos
@@ -119,6 +125,7 @@ export function toInput(draft: CourseDraft): AcademyCourseInput {
 export function findProblem(draft: CourseDraft): string | null {
   if (draft.title.trim().length < 3) return "Escribe el título del curso (mínimo 3 caracteres).";
   if (draft.instructor_name.trim().length < 2) return "Escribe el nombre de quien dicta el curso.";
+  if (draft.co_instructors.some((item) => item.name.trim().length < 2)) return "Cada docente necesita un nombre (o quítalo).";
   const missingMaterial = (items: AcademyMaterial[]) =>
     materials(items).some((item) => !item.title.trim() || !item.url.trim());
   if (missingMaterial(draft.materials)) return "Cada material del curso necesita nombre y archivo (o enlace).";

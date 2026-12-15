@@ -26,6 +26,8 @@ export interface CourseCardData {
   minutes: number;
   has_quiz: boolean;
   certificate_enabled: boolean;
+  in_progress?: boolean;
+  release_note?: string;
 }
 
 export interface OutlineLesson {
@@ -43,6 +45,7 @@ export interface CourseDetail extends CourseCardData {
   instructor_role: string;
   instructor_bio: string;
   instructor_photo: string;
+  co_instructors?: { name: string; role: string; bio: string; photo: string }[];
   pass_score: number;
   materials_count: number;
   modules: { id: number; title: string; lessons: OutlineLesson[] }[];
@@ -57,9 +60,13 @@ export interface Material {
 export interface Lesson extends OutlineLesson {
   body: string;
   video_url: string;
+  secondary_video_url?: string;
+  instructor_name?: string;
+  instructor_role?: string;
   poster_image: string;
   transcript: string;
-  quiz: { question: string; options: string[] }[];
+  requires_video_completion?: boolean;
+  quiz: { question: string; options: string[]; seconds?: number; image?: string }[];
   materials: Material[];
 }
 

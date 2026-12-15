@@ -24,7 +24,6 @@ export function CourseCard({ course }: { course: CourseCardData }) {
     <a className="course-card" href={routes.curso(course.slug)}>
       <div className="course-cover">
         <Thumbnail src={cover} title={course.title} />
-        <span className="badge badge--free">Gratis</span>
         {course.certificate_enabled && <span className="badge badge--cert"><Award size={13} /> Certificado</span>}
       </div>
       <div className="course-body">
@@ -36,6 +35,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
           <span><PlayCircle />{plural(course.lessons_count, 'clase', 'clases')}</span>
           {course.has_quiz && <span><ClipboardCheck />Evaluación</span>}
           <span>{course.level}</span>
+          {course.in_progress && <span><Clock />{course.release_note || 'En publicación'}</span>}
         </div>
       </div>
     </a>

@@ -15,6 +15,8 @@ interface ImageCropperProps {
   defaultAspectIndex?: number;
   /** Tamaño máximo (ancho) del resultado. */
   maxOutputWidth?: number;
+  /** Tamaño obligatorio del resultado; no admite originales más pequeños. */
+  outputSize?: { width: number; height: number };
   /** Muestra tablero de ajedrez y permite alejar la imagen (retratos sin fondo). */
   transparent?: boolean;
   title?: string;
@@ -31,6 +33,7 @@ export function ImageCropper({
   aspects,
   defaultAspectIndex = 0,
   maxOutputWidth = 2400,
+  outputSize,
   transparent = false,
   title = "Recortar imagen",
   onConfirm,
@@ -113,8 +116,12 @@ export function ImageCropper({
     setOffset({ x: 0, y: 0 });
   }, [aspectIndex, natural]);
 
+  // Con tamaño obligatorio, el zoom no puede pasar del punto en que habría que ampliar píxeles.
+  const tooSmall = Boolean(outputSize && natural && (natural.w < outputSize.width || natural.h < outputSize.height));
+  const maxZoom = outputSize && natural ? Math.max(1, Math.min(4, view.w / (baseScale * outputSize.width))) : 4;
+
   const changeZoom = (next: number) => {
-    const value = Math.min(4, Math.max(minZoom, next));
+    const value = Math.min(maxZoom, Math.max(minZoom, next));
     if (!natural) return;
     const nextScale = baseScale * value;
     setZoom(value);
@@ -149,8 +156,8 @@ export function ImageCropper({
       const sw = view.w / scale;
       const sh = view.h / scale;
 
-      const outW = Math.max(1, Math.min(maxOutputWidth, Math.round(sw)));
-      const outH = Math.max(1, Math.round(outW / aspect));
+      const outW = outputSize?.width ?? Math.max(1, Math.min(maxOutputWidth, Math.round(sw)));
+      const outH = outputSize?.height ?? Math.max(1, Math.round(outW / aspect));
       const canvas = document.createElement("canvas");
       canvas.width = outW;
       canvas.height = outH;
@@ -246,7 +253,7 @@ export function ImageCropper({
             <input
               type="range"
               min={minZoom}
-              max={4}
+              max={maxZoom}
               step={0.01}
               value={zoom}
               onChange={(event) => changeZoom(Number(event.target.value))}
@@ -262,11 +269,14 @@ export function ImageCropper({
             {transparent ? " · La zona en tablero quedará transparente." : ""}
           </p>
         )}
+        {tooSmall && outputSize && (
+          <p className={styles.error} role="alert">La imagen debe medir al menos {outputSize.width} × {outputSize.height} px. Elige otra.</p>
+        )}
         {error && <p className={styles.error}>{error}</p>}
 
         <footer className={styles.footer}>
           <button type="button" className={styles.secondary} onClick={onCancel} disabled={busy}>Cancelar</button>
-          <button type="button" className={styles.primary} onClick={confirm} disabled={busy || !natural}>
+          <button type="button" className={styles.primary} onClick={confirm} disabled={busy || !natural || tooSmall}>
             {busy ? "Procesando…" : "Aplicar y subir"}
           </button>
         </footer>
