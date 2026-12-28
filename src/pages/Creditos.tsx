@@ -4,33 +4,41 @@ import { useLanguage } from "../i18n/LanguageContext";
 import type { Language } from "../i18n/translations";
 import styles from "./Creditos.module.css";
 
-type Copy = { title: string; intro: string; josue: string; jhonaly: string };
+type Copy = { title: string; intro: string; josueRole: string; josue: string; jhonalyRole: string; jhonaly: string };
 
 // Crédito cerrado: reconoce a quienes crearon la plataforma en 2026, no a quienes la gestionen después.
 const COPY: Record<Language, Copy> = {
   es: {
     title: "Créditos",
-    intro: "Plataforma creada en 2026 como iniciativa del área de Ciencia e Innovación del WFF Perú Chapter. Equipo creador:",
-    josue: "Dirección, diseño, desarrollo y contenidos",
-    jhonaly: "Directora de Divulgación y edición",
+    intro: "Plataforma creada en 2026 como iniciativa del área de Ciencia e Innovación del WFF Perú Chapter.",
+    josueRole: "Dirección, diseño y desarrollo",
+    josue: "Diseñó y desarrolló la web y WFF Academy, escribió el contenido de las áreas y dirigió Voces, Muro y Voluntarios Destacados.",
+    jhonalyRole: "Directora de Divulgación, Ciencia e Innovación",
+    jhonaly: "Participó en la selección y edición de los artículos de Voces, la supervisión del Muro y la creación de Voluntarios Destacados.",
   },
   en: {
     title: "Credits",
-    intro: "Platform created in 2026 as an initiative of the Science and Innovation area of the WFF Perú Chapter. Founding team:",
-    josue: "Direction, design, development and content",
-    jhonaly: "Director of Outreach and editing",
+    intro: "Platform created in 2026 as an initiative of the Science and Innovation area of the WFF Perú Chapter.",
+    josueRole: "Direction, design and development",
+    josue: "Designed and developed the website and WFF Academy, wrote the content of the areas and directed Voices, Wall and Featured Volunteers.",
+    jhonalyRole: "Director of Outreach, Science and Innovation",
+    jhonaly: "Took part in selecting and editing the articles in Voices, supervising the Wall and creating Featured Volunteers.",
   },
   it: {
     title: "Crediti",
-    intro: "Piattaforma creata nel 2026 come iniziativa dell'area Scienza e Innovazione del WFF Perú Chapter. Team fondatore:",
-    josue: "Direzione, progettazione, sviluppo e contenuti",
-    jhonaly: "Direttrice della Divulgazione e redazione",
+    intro: "Piattaforma creata nel 2026 come iniziativa dell'area Scienza e Innovazione del WFF Perú Chapter.",
+    josueRole: "Direzione, progettazione e sviluppo",
+    josue: "Ha progettato e sviluppato il sito e WFF Academy, ha scritto i contenuti delle aree e ha diretto Voci, Bacheca e Volontari in evidenza.",
+    jhonalyRole: "Direttrice della Divulgazione, Scienza e Innovazione",
+    jhonaly: "Ha partecipato alla selezione e revisione degli articoli di Voci, alla supervisione della Bacheca e alla creazione di Volontari in evidenza.",
   },
   pt: {
     title: "Créditos",
-    intro: "Plataforma criada em 2026 como iniciativa da área de Ciência e Inovação do WFF Perú Chapter. Equipe criadora:",
-    josue: "Direção, design, desenvolvimento e conteúdos",
-    jhonaly: "Diretora de Divulgação e edição",
+    intro: "Plataforma criada em 2026 como iniciativa da área de Ciência e Inovação do WFF Perú Chapter.",
+    josueRole: "Direção, design e desenvolvimento",
+    josue: "Projetou e desenvolveu o site e a WFF Academy, escreveu o conteúdo das áreas e dirigiu Vozes, Mural e Voluntários em Destaque.",
+    jhonalyRole: "Diretora de Divulgação, Ciência e Inovação",
+    jhonaly: "Participou da seleção e edição dos artigos de Vozes, da supervisão do Mural e da criação de Voluntários em Destaque.",
   },
 };
 
@@ -50,11 +58,17 @@ export default function Creditos() {
                 Josué Gutiérrez Cuéllar
               </a>
             </dt>
-            <dd>{copy.josue}</dd>
+            <dd>
+              <span className={styles.role}>{copy.josueRole}</span>
+              {copy.josue}
+            </dd>
           </div>
           <div className={styles.row}>
             <dt>Jhonaly Marchand</dt>
-            <dd>{copy.jhonaly}</dd>
+            <dd>
+              <span className={styles.role}>{copy.jhonalyRole}</span>
+              {copy.jhonaly}
+            </dd>
           </div>
         </dl>
       </div>

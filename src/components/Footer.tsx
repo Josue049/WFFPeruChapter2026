@@ -9,7 +9,7 @@ const sentence = (text: string) => {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 };
 
-const COPY: Record<Language, { description: string; sections: string; areas: string; rights: string; follow: string; initiative: string; development: string }> = {
+const COPY: Record<Language, { description: string; sections: string; areas: string; rights: string; follow: string; initiative: string; development: string; credits: string }> = {
   es: {
     description:
       "Capítulo Nacional de Juventud del World Food Forum en Perú. Impulsamos la participación juvenil para transformar los sistemas agroalimentarios hacia modelos más sostenibles.",
@@ -19,6 +19,7 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     follow: "Síguenos",
     initiative: "Iniciativa de",
     development: "Diseño y desarrollo:",
+    credits: "Créditos",
   },
   en: {
     description:
@@ -29,6 +30,7 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     follow: "Follow us",
     initiative: "An initiative of",
     development: "Design and development:",
+    credits: "Credits",
   },
   it: {
     description:
@@ -39,6 +41,7 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     follow: "Seguici",
     initiative: "Iniziativa di",
     development: "Progettazione e sviluppo:",
+    credits: "Crediti",
   },
   pt: {
     description:
@@ -49,6 +52,7 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     follow: "Siga-nos",
     initiative: "Iniciativa de",
     development: "Design e desenvolvimento:",
+    credits: "Créditos",
   },
 };
 
@@ -119,8 +123,8 @@ export function Footer() {
               © {new Date().getFullYear()} WFF Perú Chapter. {copy.rights}
             </p>
             <p>
-              {copy.initiative} <Link to="/cienciaeinnovacion">{t("nav.science")}</Link> · {copy.development}{" "}
-              Josué Gutiérrez Cuéllar
+              {copy.initiative} {t("nav.science")} · {copy.development} Josué Gutiérrez Cuéllar ·{" "}
+              <Link to="/creditos">{copy.credits}</Link>
             </p>
           </div>
           <ul className="wff-footer__social" aria-label={copy.follow}>
