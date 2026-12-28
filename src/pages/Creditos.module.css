@@ -24,8 +24,7 @@
 }
 
 .row dt {
-  font-weight: 600;
-  color: #6b6f73;
+  font-weight: 700;
 }
 
 .row dd {
@@ -33,14 +32,8 @@
   line-height: 1.7;
 }
 
-.name {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
 .row a {
-  color: #0b5ea8;
+  color: inherit;
   text-decoration: underline;
 }
 

@@ -120,7 +120,7 @@ export function Footer() {
             </p>
             <p>
               {copy.initiative} <Link to="/cienciaeinnovacion">{t("nav.science")}</Link> · {copy.development}{" "}
-              <Link to="/creditos">Josué Gutiérrez Cuéllar</Link>
+              Josué Gutiérrez Cuéllar
             </p>
           </div>
           <ul className="wff-footer__social" aria-label={copy.follow}>

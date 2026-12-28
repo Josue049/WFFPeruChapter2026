@@ -73,7 +73,7 @@ export function Footer() {
             <p>© {new Date().getFullYear()} WFF Perú Chapter. Todos los derechos reservados.</p>
             <p>
               Iniciativa de <a href={`${SITE_URL}/cienciaeinnovacion`}>Ciencia e Innovación</a> · Diseño y desarrollo:{' '}
-              <a href={`${SITE_URL}/creditos`}>Josué Gutiérrez Cuéllar</a>
+              Josué Gutiérrez Cuéllar
             </p>
           </div>
           <a className="wff-footer__verify" href={`${SITE_URL}/certificados/validar`}>Validar certificado</a>

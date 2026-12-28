@@ -92,12 +92,10 @@ Una **línea de tiempo** con los momentos que han marcado al capítulo —foros 
 
 ## Créditos
 
-Esta plataforma es una iniciativa del área de **Ciencia e Innovación** del WFF Perú Chapter.
+Plataforma creada en 2026 como iniciativa del área de **Ciencia e Innovación** del WFF Perú Chapter.
 
-- **Dirección de Voces, Muro, Voluntarios Destacados y WFF Academy:** Josué Gutiérrez Cuéllar
-- **Diseño y desarrollo:** [Josué Gutiérrez Cuéllar](https://www.linkedin.com/in/josuegutierrezcuellar/)
-- **Contenido de las áreas:** Josué Gutiérrez Cuéllar
-- **Directora de Divulgación (Ciencia e Innovación) y apoyo en la redacción de Voces y Voluntarios Destacados:** Jhonaly Marchand
+- [Josué Gutiérrez Cuéllar](https://www.linkedin.com/in/josuegutierrezcuellar/): dirección, diseño, desarrollo y contenidos
+- Jhonaly Marchand: Directora de Divulgación y edición
 
 <br>
 
