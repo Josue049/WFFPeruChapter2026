@@ -42,19 +42,20 @@ export function WrappedPromo() {
     setShowPromo(false);
   }, [markSeen]);
 
-  const openViewer = useCallback(() => {
+  const openViewer = () => {
     markSeen();
     setShowPromo(false);
     setShowViewer(true);
-  }, [markSeen]);
+  };
 
   const closeViewer = useCallback(() => setShowViewer(false), []);
 
-  // El enlace «Wrapped» de la barra de secciones abre este mismo visor.
+  // El enlace «Wrapped» de la barra de secciones vuelve a mostrar el aviso.
   useEffect(() => {
-    window.addEventListener(OPEN_WRAPPED_EVENT, openViewer);
-    return () => window.removeEventListener(OPEN_WRAPPED_EVENT, openViewer);
-  }, [openViewer]);
+    const openPromo = () => setShowPromo(true);
+    window.addEventListener(OPEN_WRAPPED_EVENT, openPromo);
+    return () => window.removeEventListener(OPEN_WRAPPED_EVENT, openPromo);
+  }, []);
 
   // Aviso: Escape lo cierra y el foco va al botón principal.
   useEffect(() => {

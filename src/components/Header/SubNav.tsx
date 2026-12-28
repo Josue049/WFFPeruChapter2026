@@ -5,7 +5,7 @@ import { useSiteSections } from "../../hooks/useSiteSections";
 import { ACADEMY_URL } from "../../config/api";
 import { OPEN_WRAPPED_EVENT, WRAPPED_URL } from "../../config/wrapped";
 
-// Clic normal: visor dentro de la web. Con Ctrl, Mayús o Cmd se respeta abrir en otra pestaña.
+// Clic normal: aviso del Wrapped dentro de la web. Con Ctrl, Mayús o Cmd se respeta abrir en otra pestaña.
 const openWrapped = (event: MouseEvent) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
