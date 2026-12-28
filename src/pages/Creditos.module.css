@@ -38,11 +38,6 @@
   font-weight: 600;
 }
 
-.row a {
-  color: inherit;
-  text-decoration: underline;
-}
-
 @media (max-width: 575px) {
   .page {
     padding-top: 40px;

@@ -61,11 +61,7 @@ export default function Creditos() {
         <p className={styles.intro}>{copy.intro}</p>
         <dl className={styles.list}>
           <div className={styles.row}>
-            <dt>
-              <a href="https://www.linkedin.com/in/josuegutierrezcuellar/" target="_blank" rel="noopener noreferrer">
-                Josué Gutiérrez Cuéllar
-              </a>
-            </dt>
+            <dt>Josué Gutiérrez Cuéllar</dt>
             <dd>
               <span className={styles.role}>{copy.josueRole}</span>
               {copy.josue}
