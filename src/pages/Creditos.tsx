@@ -11,8 +11,8 @@ const COPY: Record<Language, Copy> = {
   es: {
     title: "Créditos",
     intro: "Plataforma creada en 2026 como iniciativa del área de Ciencia e Innovación del WFF Perú Chapter.",
-    josueRole: "Dirección, diseño y desarrollo",
-    josue: "Diseñó y desarrolló la web y WFF Academy, escribió el contenido de las áreas y dirigió Voces, Muro y Voluntarios Destacados.",
+    josueRole: "Dirección, diseño y programación",
+    josue: "Diseñó y programó la web y WFF Academy, escribió el contenido de las áreas y dirigió Voces, Muro y Voluntarios Destacados.",
     jhonalyRole: "Directora de Divulgación, Ciencia e Innovación",
     jhonaly: "Participó en la selección y edición de los artículos de Voces, la supervisión del Muro y la creación de Voluntarios Destacados.",
     isabellaRole: "Apoyo en contenidos",
@@ -21,8 +21,8 @@ const COPY: Record<Language, Copy> = {
   en: {
     title: "Credits",
     intro: "Platform created in 2026 as an initiative of the Science and Innovation area of the WFF Perú Chapter.",
-    josueRole: "Direction, design and development",
-    josue: "Designed and developed the website and WFF Academy, wrote the content of the areas and directed Voices, Wall and Featured Volunteers.",
+    josueRole: "Direction, design and programming",
+    josue: "Designed and programmed the website and WFF Academy, wrote the content of the areas and directed Voices, Wall and Featured Volunteers.",
     jhonalyRole: "Director of Outreach, Science and Innovation",
     jhonaly: "Took part in selecting and editing the articles in Voices, supervising the Wall and creating Featured Volunteers.",
     isabellaRole: "Content support",
@@ -31,8 +31,8 @@ const COPY: Record<Language, Copy> = {
   it: {
     title: "Crediti",
     intro: "Piattaforma creata nel 2026 come iniziativa dell'area Scienza e Innovazione del WFF Perú Chapter.",
-    josueRole: "Direzione, progettazione e sviluppo",
-    josue: "Ha progettato e sviluppato il sito e WFF Academy, ha scritto i contenuti delle aree e ha diretto Voci, Bacheca e Volontari in evidenza.",
+    josueRole: "Direzione, progettazione e programmazione",
+    josue: "Ha progettato e programmato il sito e WFF Academy, ha scritto i contenuti delle aree e ha diretto Voci, Bacheca e Volontari in evidenza.",
     jhonalyRole: "Direttrice della Divulgazione, Scienza e Innovazione",
     jhonaly: "Ha partecipato alla selezione e revisione degli articoli di Voci, alla supervisione della Bacheca e alla creazione di Volontari in evidenza.",
     isabellaRole: "Supporto ai contenuti",
@@ -41,8 +41,8 @@ const COPY: Record<Language, Copy> = {
   pt: {
     title: "Créditos",
     intro: "Plataforma criada em 2026 como iniciativa da área de Ciência e Inovação do WFF Perú Chapter.",
-    josueRole: "Direção, design e desenvolvimento",
-    josue: "Projetou e desenvolveu o site e a WFF Academy, escreveu o conteúdo das áreas e dirigiu Vozes, Mural e Voluntários em Destaque.",
+    josueRole: "Direção, design e programação",
+    josue: "Projetou e programou o site e a WFF Academy, escreveu o conteúdo das áreas e dirigiu Vozes, Mural e Voluntários em Destaque.",
     jhonalyRole: "Diretora de Divulgação, Ciência e Inovação",
     jhonaly: "Participou da seleção e edição dos artigos de Vozes, da supervisão do Mural e da criação de Voluntários em Destaque.",
     isabellaRole: "Apoio em conteúdos",
