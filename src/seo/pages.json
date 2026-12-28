@@ -84,6 +84,13 @@
       "nav": "Certificados",
       "priority": "0.5",
       "hideFromMenu": true
+    },
+    "/creditos": {
+      "title": "Créditos | WFF Perú Chapter",
+      "description": "Quiénes hicieron la plataforma del Capítulo WFF Perú: una iniciativa de Ciencia e Innovación diseñada y desarrollada por Josué Gutiérrez Cuéllar.",
+      "nav": "Créditos",
+      "priority": "0.4",
+      "hideFromMenu": true
     }
   },
   "noindex": ["/loginadmin", "/admin", "/voces/enviar", "/muro/mi-reflexion", "/certificados/validar"]

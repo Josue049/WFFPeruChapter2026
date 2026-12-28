@@ -1,0 +1,55 @@
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 20px 0;
+  color: #3c4043;
+}
+
+.intro {
+  margin: 0 0 40px;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 8px 32px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(60, 64, 67, 0.14);
+}
+
+.row dt {
+  font-weight: 600;
+  color: #6b6f73;
+}
+
+.row dd {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.name {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.row a {
+  color: #0b5ea8;
+  text-decoration: underline;
+}
+
+@media (max-width: 575px) {
+  .page {
+    padding-top: 40px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+}

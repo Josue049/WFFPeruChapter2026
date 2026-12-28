@@ -69,7 +69,13 @@ export function Footer() {
         </div>
 
         <div className="wff-footer__bottom">
-          <p>© {new Date().getFullYear()} WFF Perú Chapter. Todos los derechos reservados.</p>
+          <div className="wff-footer__legal">
+            <p>© {new Date().getFullYear()} WFF Perú Chapter. Todos los derechos reservados.</p>
+            <p>
+              Iniciativa de <a href={`${SITE_URL}/cienciaeinnovacion`}>Ciencia e Innovación</a> · Diseño y desarrollo:{' '}
+              <a href={`${SITE_URL}/creditos`}>Josué Gutiérrez Cuéllar</a>
+            </p>
+          </div>
           <a className="wff-footer__verify" href={`${SITE_URL}/certificados/validar`}>Validar certificado</a>
           <ul className="wff-footer__social" aria-label="Síguenos">
             {SOCIAL.map((s) => (

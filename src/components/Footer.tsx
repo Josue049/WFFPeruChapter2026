@@ -9,7 +9,7 @@ const sentence = (text: string) => {
   return lower.charAt(0).toUpperCase() + lower.slice(1);
 };
 
-const COPY: Record<Language, { description: string; sections: string; areas: string; rights: string; follow: string }> = {
+const COPY: Record<Language, { description: string; sections: string; areas: string; rights: string; follow: string; initiative: string; development: string }> = {
   es: {
     description:
       "Capítulo Nacional de Juventud del World Food Forum en Perú. Impulsamos la participación juvenil para transformar los sistemas agroalimentarios hacia modelos más sostenibles.",
@@ -17,6 +17,8 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     areas: "Áreas",
     rights: "Todos los derechos reservados.",
     follow: "Síguenos",
+    initiative: "Iniciativa de",
+    development: "Diseño y desarrollo:",
   },
   en: {
     description:
@@ -25,6 +27,8 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     areas: "Areas",
     rights: "All rights reserved.",
     follow: "Follow us",
+    initiative: "An initiative of",
+    development: "Design and development:",
   },
   it: {
     description:
@@ -33,6 +37,8 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     areas: "Aree",
     rights: "Tutti i diritti riservati.",
     follow: "Seguici",
+    initiative: "Iniziativa di",
+    development: "Progettazione e sviluppo:",
   },
   pt: {
     description:
@@ -41,6 +47,8 @@ const COPY: Record<Language, { description: string; sections: string; areas: str
     areas: "Áreas",
     rights: "Todos os direitos reservados.",
     follow: "Siga-nos",
+    initiative: "Iniciativa de",
+    development: "Design e desenvolvimento:",
   },
 };
 
@@ -106,9 +114,15 @@ export function Footer() {
         </div>
 
         <div className="wff-footer__bottom">
-          <p>
-            © {new Date().getFullYear()} WFF Perú Chapter. {copy.rights}
-          </p>
+          <div className="wff-footer__legal">
+            <p>
+              © {new Date().getFullYear()} WFF Perú Chapter. {copy.rights}
+            </p>
+            <p>
+              {copy.initiative} <Link to="/cienciaeinnovacion">{t("nav.science")}</Link> · {copy.development}{" "}
+              <Link to="/creditos">Josué Gutiérrez Cuéllar</Link>
+            </p>
+          </div>
           <ul className="wff-footer__social" aria-label={copy.follow}>
             {SOCIAL.map((item) => (
               <li key={item.href}>

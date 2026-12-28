@@ -30,6 +30,7 @@ const Muro = lazy(() => import("./pages/Muro"));
 const MuroDetalle = lazy(() => import("./pages/MuroDetalle"));
 const MuroEnviar = lazy(() => import("./pages/MuroEnviar"));
 const MuroMiReflexion = lazy(() => import("./pages/MuroMiReflexion"));
+const Creditos = lazy(() => import("./pages/Creditos"));
 const Certificados = lazy(() => import("./pages/Certificados"));
 
 function PageFallback() {
@@ -69,6 +70,7 @@ function App() {
             <Route path="/voluntarios-destacados" element={<VoluntariosDestacados />} />
             <Route path="/voluntarios-destacados/:slug" element={<VoluntarioDetalle />} />
           </Route>
+          <Route path="/creditos" element={<Creditos />} />
           <Route path="/certificados" element={<Certificados />} />
           <Route path="/certificados/validar" element={<Certificados />} />
           <Route path="/certificados/validar/:codigo" element={<Certificados />} />
