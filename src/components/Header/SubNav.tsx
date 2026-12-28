@@ -1,7 +1,16 @@
+import type { MouseEvent } from "react";
 import { NavLink } from "react-router-dom";
 import { useLanguage } from "../../i18n/LanguageContext";
 import { useSiteSections } from "../../hooks/useSiteSections";
 import { ACADEMY_URL } from "../../config/api";
+import { OPEN_WRAPPED_EVENT, WRAPPED_URL } from "../../config/wrapped";
+
+// Clic normal: visor dentro de la web. Con Ctrl, Mayús o Cmd se respeta abrir en otra pestaña.
+const openWrapped = (event: MouseEvent) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  window.dispatchEvent(new Event(OPEN_WRAPPED_EVENT));
+};
 
 export function SubNav() {
   const { t } = useLanguage();
@@ -19,6 +28,7 @@ export function SubNav() {
             Academy <span aria-hidden="true">↗</span>
           </a>
         </li>
+        <li><a href={WRAPPED_URL} onClick={openWrapped}>Wrapped</a></li>
       </ul>
     </div>
   );

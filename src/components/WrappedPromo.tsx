@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import { OPEN_WRAPPED_EVENT, WRAPPED_URL } from "../config/wrapped";
 import styles from "./WrappedPromo.module.css";
 
 const SEEN_KEY = "wff-wrapped-2026-seen";
-const WRAPPED_URL = "/wrapped/index.html";
 
 const COPY = {
   es: { kicker: "WFF Perú Chapter", title: "Tu Wrapped 2026 ya está aquí", text: "Revive el año de acción colectiva del capítulo en unas pocas historias.", cta: "Ver mi Wrapped", close: "Cerrar aviso", frame: "WFF Peru Chapter Wrapped 2026", closeViewer: "Cerrar Wrapped" },
@@ -42,13 +42,19 @@ export function WrappedPromo() {
     setShowPromo(false);
   }, [markSeen]);
 
-  const openViewer = () => {
+  const openViewer = useCallback(() => {
     markSeen();
     setShowPromo(false);
     setShowViewer(true);
-  };
+  }, [markSeen]);
 
   const closeViewer = useCallback(() => setShowViewer(false), []);
+
+  // El enlace «Wrapped» de la barra de secciones abre este mismo visor.
+  useEffect(() => {
+    window.addEventListener(OPEN_WRAPPED_EVENT, openViewer);
+    return () => window.removeEventListener(OPEN_WRAPPED_EVENT, openViewer);
+  }, [openViewer]);
 
   // Aviso: Escape lo cierra y el foco va al botón principal.
   useEffect(() => {
