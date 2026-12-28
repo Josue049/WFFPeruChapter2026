@@ -96,6 +96,7 @@ Plataforma creada en 2026 como iniciativa del área de **Ciencia e Innovación**
 
 - [Josué Gutiérrez Cuéllar](https://www.linkedin.com/in/josuegutierrezcuellar/): dirección, diseño, desarrollo y contenidos
 - Jhonaly Marchand: Directora de Divulgación y edición
+- Isabella Chancahuana: apoyo en contenidos, Voluntarios Destacados y WFF Academy
 
 <br>
 
