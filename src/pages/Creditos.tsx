@@ -16,7 +16,7 @@ const COPY: Record<Language, Copy> = {
     jhonalyRole: "Directora de Divulgación, Ciencia e Innovación",
     jhonaly: "Participó en la selección y edición de los artículos de Voces, la supervisión del Muro y la creación de Voluntarios Destacados.",
     isabellaRole: "Apoyo en contenidos",
-    isabella: "Apoyó en la creación de contenidos, Voluntarios Destacados y WFF Academy.",
+    isabella: "Apoyó en la creación de contenidos: Voluntarios Destacados y WFF Academy.",
   },
   en: {
     title: "Credits",
@@ -26,7 +26,7 @@ const COPY: Record<Language, Copy> = {
     jhonalyRole: "Director of Outreach, Science and Innovation",
     jhonaly: "Took part in selecting and editing the articles in Voices, supervising the Wall and creating Featured Volunteers.",
     isabellaRole: "Content support",
-    isabella: "Supported content creation, Featured Volunteers and WFF Academy.",
+    isabella: "Supported content creation: Featured Volunteers and WFF Academy.",
   },
   it: {
     title: "Crediti",
@@ -36,7 +36,7 @@ const COPY: Record<Language, Copy> = {
     jhonalyRole: "Direttrice della Divulgazione, Scienza e Innovazione",
     jhonaly: "Ha partecipato alla selezione e revisione degli articoli di Voci, alla supervisione della Bacheca e alla creazione di Volontari in evidenza.",
     isabellaRole: "Supporto ai contenuti",
-    isabella: "Ha dato supporto alla creazione di contenuti, a Volontari in evidenza e a WFF Academy.",
+    isabella: "Ha dato supporto alla creazione di contenuti: Volontari in evidenza e WFF Academy.",
   },
   pt: {
     title: "Créditos",
@@ -46,7 +46,7 @@ const COPY: Record<Language, Copy> = {
     jhonalyRole: "Diretora de Divulgação, Ciência e Inovação",
     jhonaly: "Participou da seleção e edição dos artigos de Vozes, da supervisão do Mural e da criação de Voluntários em Destaque.",
     isabellaRole: "Apoio em conteúdos",
-    isabella: "Apoiou a criação de conteúdos, Voluntários em Destaque e a WFF Academy.",
+    isabella: "Apoiou a criação de conteúdos: Voluntários em Destaque e WFF Academy.",
   },
 };
 

@@ -95,7 +95,7 @@ Una **línea de tiempo** con los momentos que han marcado al capítulo —foros 
 Plataforma creada en 2026 como iniciativa del área de **Ciencia e Innovación** del WFF Perú Chapter.
 
 - [Josué Gutiérrez Cuéllar](https://www.linkedin.com/in/josuegutierrezcuellar/): dirección, diseño, programación y contenidos
-- Isabella Chancahuana: apoyo en contenidos, Voluntarios Destacados y WFF Academy
+- Isabella Chancahuana: apoyo en la creación de contenidos: Voluntarios Destacados y WFF Academy
 - Jhonaly Marchand: Directora de Divulgación y edición
 
 <br>
